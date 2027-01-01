@@ -1,0 +1,3497 @@
+<!DOCTYPE html><html><head><style>html{font-family:'Google Sans Text Numerals','Google Sans Flex','Google Sans',sans-serif}button,input,select,textarea{font-family:inherit}</style></head><!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NST 経腸栄養メニュー提案システム</title>
+  <style>
+    :root {
+      --bg: #f3f6f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #dce4ec;
+      --border-strong: #c2d0de;
+      --text: #142535;
+      --text-muted: #52677b;
+      --primary: #0f5e70;
+      --primary-dark: #0a4351;
+      --primary-soft: #e6f4f7;
+      --accent: #1c7ed6;
+      --accent-soft: #e7f3ff;
+      --success: #16794c;
+      --success-soft: #e7f7ef;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --protein-color: #2563eb;
+      --fat-color: #d97706;
+      --carb-color: #0d9488;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 2px 10px rgba(15, 42, 66, 0.06);
+      --shadow-lg: 0 10px 28px rgba(15, 42, 66, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Top Language Bar */
+    .top-lang-bar {
+      background: #072c36;
+      color: rgba(255, 255, 255, 0.88);
+      padding: 6px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .top-lang-inner {
+      max-width: 1460px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 99px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.82);
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: #072c36;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, #0b3d4b 0%, #0f5e70 60%, #157489 100%);
+      color: #fff;
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 12px rgba(11, 61, 75, 0.22);
+    }
+
+    .header-inner {
+      max-width: 1460px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      opacity: 0.85;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tabs {
+      display: flex;
+      background: rgba(0, 0, 0, 0.18);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .nav-tab.active {
+      background: #fff;
+      color: var(--primary-dark);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 13px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .btn-header {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+    .btn-header:hover { background: rgba(255, 255, 255, 0.24); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-lg {
+      padding: 12px 26px;
+      font-size: 15px;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(15, 94, 112, 0.22);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn-outline:hover { background: var(--surface-subtle); border-color: var(--primary); color: var(--primary); }
+
+    .btn-danger-outline {
+      background: #fff;
+      color: var(--danger);
+      border-color: #fca5a5;
+    }
+    .btn-danger-outline:hover { background: var(--danger-soft); }
+
+    .btn-sm { padding: 4px 10px; font-size: 12px; }
+
+    select.header-select {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    select.header-select option { color: var(--text); background: #fff; }
+
+    /* Main Container */
+    .container {
+      max-width: 1460px;
+      margin: 20px auto 52px;
+      padding: 0 20px;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 450px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 1120px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+    }
+
+    .card-body { padding: 16px 18px; }
+
+    /* Forms */
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid-2, .form-grid-3 { grid-template-columns: 1fr; }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .field .unit-hint {
+      font-weight: 500;
+      color: var(--text-muted);
+      font-size: 11.5px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 94, 112, 0.14);
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .radio-pill {
+      flex: 1;
+      position: relative;
+    }
+
+    .radio-pill input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .radio-pill span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.15s;
+    }
+
+    .radio-pill input:checked + span {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .freq-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    /* Sliders */
+    .slider-block {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 13px;
+      margin-bottom: 12px;
+    }
+
+    .slider-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .slider-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .slider-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .slider-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: -4px;
+      margin-bottom: 6px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin: 4px 0 6px;
+    }
+
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .preset-chip {
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text-muted);
+      border-radius: 99px;
+      padding: 3px 8px;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.12s;
+      font-family: inherit;
+    }
+
+    .preset-chip.high-load {
+      border-color: #f5b971;
+      background: #fffaf2;
+      color: #9a4a06;
+    }
+
+    .preset-chip:hover, .preset-chip.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    .preset-chip.high-load.active {
+      background: var(--warn-soft);
+      border-color: #d97706;
+      color: #92400e;
+    }
+
+    /* Checkboxes for conditions */
+    .condition-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .cond-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .cond-item:hover { border-color: var(--primary); }
+
+    .cond-item.checked {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .cond-item input {
+      margin-top: 2px;
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .cond-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      display: block;
+    }
+
+    .cond-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 1px;
+    }
+
+    .ckd-stage-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #fff8eb;
+      border: 1px solid #f5d08a;
+      border-radius: 9px;
+      display: none;
+    }
+
+    .ckd-stage-box.visible { display: block; }
+
+    /* Patient summary strip */
+    .patient-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-pill {
+      flex: 1;
+      min-width: 125px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .kpi-value {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Output 1 comparison cards */
+    .target-compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .target-compare-grid { grid-template-columns: 1fr; }
+    }
+
+    .target-box {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px;
+      background: #fff;
+    }
+
+    .target-box.recovery {
+      border-color: #93c5fd;
+      background: linear-gradient(180deg, #f5faff 0%, #ffffff 45%);
+    }
+
+    .target-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .target-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+
+    .target-tag.maint { background: var(--primary-soft); color: var(--primary-dark); }
+    .target-tag.recov { background: var(--accent-soft); color: #18589c; }
+
+    .target-kcal {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.1;
+    }
+
+    .target-box.recovery .target-kcal { color: #155399; }
+
+    .pfc-bar {
+      height: 10px;
+      border-radius: 99px;
+      overflow: hidden;
+      display: flex;
+      background: #e5edf4;
+      margin: 10px 0;
+    }
+
+    .pfc-seg-p { background: var(--protein-color); }
+    .pfc-seg-f { background: var(--fat-color); }
+    .pfc-seg-c { background: var(--carb-color); }
+
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .mini-table th, .mini-table td {
+      padding: 6px 6px;
+      border-bottom: 1px solid #edf2f7;
+      text-align: right;
+    }
+
+    .mini-table th:first-child, .mini-table td:first-child {
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .mini-table th {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+
+    /* Clinical Constraints Banner */
+    .constraints-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 8px;
+    }
+
+    .constraints-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 0 0 8px;
+    }
+
+    .constraint-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .c-badge {
+      font-size: 11.5px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .c-badge.warn { background: var(--warn-soft); border-color: #f59e0b; color: #92400e; }
+    .c-badge.info { background: var(--accent-soft); border-color: #93c5fd; color: #1e40af; }
+
+    .alert-note {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      background: var(--warn-soft);
+      color: #92400e;
+      border-left: 3px solid #d97706;
+    }
+
+    /* Mode Switch for Output 2 */
+    .mode-switch-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: #e7eef4;
+      padding: 3px;
+      border-radius: 9px;
+      gap: 3px;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .segmented button.active {
+      background: #fff;
+      color: var(--primary-dark);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .req-badge {
+      display: inline-block;
+      background: var(--danger);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 99px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .scope-box {
+      margin-top: 14px;
+      padding: 12px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-subtle);
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .scope-box.unselected {
+      border-color: #ef4444;
+      background: #fff5f5;
+    }
+
+    .scope-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .scope-pill {
+      position: relative;
+      display: block;
+    }
+
+    .scope-pill input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .scope-pill span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .scope-pill input:checked + span {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      box-shadow: 0 0 0 2px rgba(15, 94, 112, 0.14);
+    }
+
+    .scope-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #b5dce5;
+    }
+
+    .scope-badge-pill.unselected {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #fca5a5;
+    }
+
+    .empty-state-box {
+      padding: 24px 20px;
+      border: 1.5px dashed #ef4444;
+      border-radius: 12px;
+      background: #fff8f8;
+      text-align: center;
+    }
+
+    .empty-state-box.info {
+      border-color: #93c5fd;
+      background: #f5faff;
+    }
+
+    .empty-state-box h4 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .empty-state-box p {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Proposal Cards */
+    .proposal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .proposal-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      overflow: hidden;
+      transition: border-color 0.15s;
+    }
+
+    .proposal-card.p1 { border-top: 4px solid #0f5e70; }
+    .proposal-card.p2 { border-top: 4px solid #1c7ed6; }
+    .proposal-card.p3 { border-top: 4px solid #0d9488; }
+
+    .proposal-head {
+      padding: 13px 16px;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .proposal-title-group h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .proposal-title-group p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .score-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .score-high { background: var(--success-soft); color: var(--success); }
+    .score-mid { background: var(--warn-soft); color: var(--warn); }
+    .score-low { background: var(--danger-soft); color: var(--danger); }
+
+    .proposal-body { padding: 14px 16px; }
+
+    .rx-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .rx-pill {
+      background: var(--primary-soft);
+      border: 1px solid #b5dce5;
+      color: var(--primary-dark);
+      border-radius: 9px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rx-pill.commercial {
+      background: #f3e8ff;
+      border-color: #d8b4fe;
+      color: #581c87;
+    }
+
+    .rx-name { font-weight: 700; font-size: 13.5px; }
+    .rx-qty {
+      background: #fff;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .rx-meta { font-size: 11.5px; opacity: 0.85; }
+
+    .schedule-box {
+      background: #f8fafc;
+      border: 1px dashed var(--border-strong);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .nutrient-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .nut-cell {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 9px;
+      background: #fff;
+    }
+
+    .nut-cell.ok { border-left: 3px solid var(--success); }
+    .nut-cell.warn { border-left: 3px solid #d97706; background: #fffdf5; }
+    .nut-cell.over { border-left: 3px solid var(--danger); background: #fff7f7; }
+
+    .nut-label { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+    .nut-val { font-size: 14px; font-weight: 800; color: var(--text); margin-top: 1px; }
+    .nut-sub { font-size: 10.5px; color: var(--text-muted); }
+
+    .rationale-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .rationale-list li { margin-bottom: 3px; }
+
+    /* Product Master Tab */
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .table-wrap {
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .master-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      min-width: 960px;
+    }
+
+    .master-table th, .master-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .master-table th:nth-child(1), .master-table td:nth-child(1),
+    .master-table th:nth-child(2), .master-table td:nth-child(2),
+    .master-table th:nth-child(3), .master-table td:nth-child(3) {
+      text-align: left;
+    }
+
+    .master-table th {
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .type-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .type-rx { background: var(--primary-soft); color: var(--primary-dark); }
+    .type-food { background: #f3e8ff; color: #6b21a8; }
+    .type-semi { background: #ffedd5; color: #9a3412; }
+
+    /* Footer / References */
+    .ref-footer {
+      margin-top: 22px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .ref-footer h4 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      color: var(--text);
+    }
+    .ref-footer ul {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      columns: 2;
+      column-gap: 24px;
+    }
+    @media (max-width: 720px) { .ref-footer ul { columns: 1; } }
+    .ref-footer a { color: var(--primary); text-decoration: none; }
+    .ref-footer a:hover { text-decoration: underline; }
+
+    /* Bottom PDF Export Bar */
+    .bottom-pdf-bar {
+      margin-top: 22px;
+      padding: 20px 24px;
+      background: linear-gradient(135deg, #ffffff 0%, #eef6f8 100%);
+      border: 1px solid #bfd7de;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .bottom-pdf-info h4 {
+      margin: 0 0 3px;
+      font-size: 15px;
+      color: var(--primary-dark);
+    }
+
+    .bottom-pdf-info p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .bottom-pdf-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Print-only Patient Summary Header */
+    .print-only-header {
+      display: none;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #142535;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .top-lang-bar, .app-header, .no-print, .bottom-pdf-bar, .toast {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+        font-size: 11.5px;
+        line-height: 1.45;
+      }
+      .container {
+        margin: 0;
+        padding: 0;
+        max-width: 100%;
+      }
+      .print-only-header {
+        display: block;
+        border-bottom: 2px solid #0f5e70;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+      }
+      .print-only-header h2 {
+        margin: 0;
+        font-size: 16px;
+        color: #0a4351;
+      }
+      .print-only-header p {
+        margin: 3px 0 0;
+        font-size: 11.5px;
+        color: #334e68;
+      }
+      .main-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .input-col {
+        display: none !important;
+      }
+      .card {
+        box-shadow: none;
+        margin-bottom: 12px;
+        break-inside: avoid;
+      }
+      .proposal-card {
+        break-inside: avoid;
+        margin-bottom: 10px;
+      }
+      .ref-footer {
+        break-inside: avoid;
+        margin-top: 10px;
+        padding: 10px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- VERY TOP LANGUAGE SWITCH BAR -->
+  <div class="top-lang-bar no-print">
+    <div class="top-lang-inner">
+      <span data-i18n="topBarNotice">入院患者向け 病態栄養アセスメント・経腸栄養処方支援ツール</span>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="opacity:0.8;" data-i18n="langLabel">表示言語 / Language:</span>
+        <div class="lang-switch" role="group" aria-label="Language Switch">
+          <button id="langBtnJa" class="lang-btn active" type="button" data-lang="ja">日本語</button>
+          <button id="langBtnEn" class="lang-btn" type="button" data-lang="en">English</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">NST</div>
+        <div>
+          <h1 data-i18n="appTitle">経腸栄養メニュー提案システム</h1>
+          <p data-i18n="appSubtitle">入院患者向け 病態栄養アセスメント・処方最適化ツール</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="nav-tabs" role="tablist">
+          <button id="tabBtnPlanner" class="nav-tab active" type="button" data-i18n="tabPlanner">栄養評価・処方提案</button>
+          <button id="tabBtnMaster" class="nav-tab" type="button"><span data-i18n="tabMaster">製剤・市販栄養食品マスター</span> (<span id="masterCountBadge">7</span>)</button>
+        </div>
+
+        <select id="sampleCaseSelect" class="header-select" aria-label="Sample Case">
+          <option value="" data-i18n="samplePlaceholder">サンプル症例を選択...</option>
+          <option value="stroke" data-i18n="sampleStroke">症例1: 脳梗塞後・回復期（体重減少あり）</option>
+          <option value="copd_chf" data-i18n="sampleCopdChf">症例2: 慢性呼吸不全＋心不全（水分・RQ配慮）</option>
+          <option value="dm_ckd_wf" data-i18n="sampleDmCkdWf">症例3: 糖尿病＋CKD G4＋ワーファリン内服</option>
+        </select>
+
+        <button id="btnCopyEhr" class="btn btn-header" type="button" data-i18n="btnCopyEhr">カルテ用コピー</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Print/PDF only header with patient metadata -->
+    <div id="printOnlyHeader" class="print-only-header"></div>
+
+    <!-- TAB 1: PLANNER -->
+    <section id="panelPlanner" class="tab-panel active">
+      <div class="main-grid">
+        <!-- LEFT: INPUT FORM -->
+        <div class="input-col">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title"><span class="step-badge" data-i18n="badgeIn1">入力1</span> <span data-i18n="secIn1">患者基本情報・体格評価</span></h2>
+            </div>
+            <div class="card-body">
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="patientName" data-i18n="lblPatientName">患者氏名</label>
+                  <input id="patientName" type="text" placeholder="例：山田 太郎" value="山田 太郎" />
+                </div>
+                <div class="field">
+                  <label data-i18n="lblSex">性別</label>
+                  <div class="radio-group">
+                    <label class="radio-pill">
+                      <input type="radio" name="sex" value="male" checked />
+                      <span data-i18n="sexMale">男性</span>
+                    </label>
+                    <label class="radio-pill">
+                      <input type="radio" name="sex" value="female" />
+                      <span data-i18n="sexFemale">女性</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="birthDate"><span data-i18n="lblBirthDate">生年月日</span> <span id="ageDisplay" class="unit-hint num"></span></label>
+                  <input id="birthDate" type="date" value="1950-05-15" />
+                </div>
+                <div class="field">
+                  <label for="heightCm"><span data-i18n="lblHeight">身長</span> <span class="unit-hint">(cm)</span></label>
+                  <input id="heightCm" type="number" step="0.1" min="100" max="220" value="165.0" />
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="preWeightKg"><span data-i18n="lblPreWeight">発症前体重</span> <span class="unit-hint">(kg)</span></label>
+                  <input id="preWeightKg" type="number" step="0.1" min="20" max="200" value="60.0" />
+                </div>
+                <div class="field">
+                  <label for="onsetDate" data-i18n="lblOnsetDate">発症日</label>
+                  <input id="onsetDate" type="date" value="2026-11-15" />
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="currWeightKg"><span data-i18n="lblCurrWeight">現在（評価日）の体重</span> <span class="unit-hint">(kg)</span></label>
+                  <input id="currWeightKg" type="number" step="0.1" min="20" max="200" value="54.0" />
+                </div>
+                <div class="field">
+                  <label for="evalDate" data-i18n="lblEvalDate">評価日</label>
+                  <input id="evalDate" type="date" value="2027-01-01" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title"><span class="step-badge" data-i18n="badgeIn2">入力2</span> <span data-i18n="secIn2">係数・蛋白質需要量・投与回数</span></h2>
+            </div>
+            <div class="card-body">
+              <!-- Activity Factor (up to 2.0) -->
+              <div class="slider-block">
+                <div class="slider-header">
+                  <span class="slider-title" data-i18n="lblAf">Activation Factor（活動係数：AF）</span>
+                  <span id="afVal" class="slider-val num">1.20</span>
+                </div>
+                <input id="afSlider" type="range" min="1.0" max="2.0" step="0.05" value="1.20" />
+                <div class="slider-scale num">
+                  <span>1.0</span><span>1.25</span><span>1.5</span><span>1.75</span><span>2.0</span>
+                </div>
+                <div class="preset-chips" data-target="afSlider">
+                  <button type="button" class="preset-chip" data-val="1.00" data-i18n="af10">1.0 寝たきり/鎮静</button>
+                  <button type="button" class="preset-chip" data-val="1.10" data-i18n="af11">1.1 ベッド上安静</button>
+                  <button type="button" class="preset-chip active" data-val="1.20" data-i18n="af12">1.2 ベッド外活動</button>
+                  <button type="button" class="preset-chip" data-val="1.30" data-i18n="af13">1.3 病棟内歩行・リハ</button>
+                  <button type="button" class="preset-chip" data-val="1.50" data-i18n="af15">1.5 軽労作/積極リハ</button>
+                  <button type="button" class="preset-chip high-load" data-val="1.75" data-i18n="af175">1.75 高強度リハ・重労作</button>
+                  <button type="button" class="preset-chip high-load" data-val="2.00" data-i18n="af20">2.0 最大負荷・極重労作</button>
+                </div>
+              </div>
+
+              <!-- Stress Factor (up to 2.0) -->
+              <div class="slider-block">
+                <div class="slider-header">
+                  <span class="slider-title" data-i18n="lblSf">Stress Factor（ストレス係数：SF）</span>
+                  <span id="sfVal" class="slider-val num">1.10</span>
+                </div>
+                <input id="sfSlider" type="range" min="1.0" max="2.0" step="0.05" value="1.10" />
+                <div class="slider-scale num">
+                  <span>1.0</span><span>1.25</span><span>1.5</span><span>1.75</span><span>2.0</span>
+                </div>
+                <div class="preset-chips" data-target="sfSlider">
+                  <button type="button" class="preset-chip" data-val="1.00" data-i18n="sf10">1.0 ストレスなし</button>
+                  <button type="button" class="preset-chip active" data-val="1.10" data-i18n="sf11">1.1 軽度手術/回復期</button>
+                  <button type="button" class="preset-chip" data-val="1.20" data-i18n="sf12">1.2 中等度手術/骨折</button>
+                  <button type="button" class="preset-chip" data-val="1.35" data-i18n="sf135">1.35 感染症/褥瘡</button>
+                  <button type="button" class="preset-chip" data-val="1.60" data-i18n="sf16">1.6 重症敗血症/外傷</button>
+                  <button type="button" class="preset-chip high-load" data-val="1.80" data-i18n="sf18">1.8 広範囲熱傷</button>
+                  <button type="button" class="preset-chip high-load" data-val="2.00" data-i18n="sf20">2.0 最大負荷・極重症熱傷</button>
+                </div>
+              </div>
+
+              <!-- Protein Requirement -->
+              <div class="slider-block">
+                <div class="slider-header">
+                  <span class="slider-title" data-i18n="lblProt">蛋白質需要量（g/kg/日）</span>
+                  <span id="protVal" class="slider-val num">1.20 g/kg</span>
+                </div>
+                <input id="protSlider" type="range" min="0.6" max="2.0" step="0.05" value="1.20" />
+                <div class="slider-scale num">
+                  <span>0.6</span><span>1.0</span><span>1.3</span><span>1.6</span><span>2.0</span>
+                </div>
+                <div class="preset-chips" data-target="protSlider">
+                  <button type="button" class="preset-chip" data-val="0.70" data-i18n="pr07">0.7 CKD保存期(G3b-5)</button>
+                  <button type="button" class="preset-chip" data-val="0.90" data-i18n="pr09">0.9 維持期</button>
+                  <button type="button" class="preset-chip active" data-val="1.20" data-i18n="pr12">1.2 高齢者/回復期</button>
+                  <button type="button" class="preset-chip" data-val="1.40" data-i18n="pr14">1.4 急性期/褥瘡</button>
+                  <button type="button" class="preset-chip high-load" data-val="1.70" data-i18n="pr17">1.7 重症侵襲</button>
+                </div>
+              </div>
+
+              <!-- Administration Frequency -->
+              <div class="field" style="margin-bottom:0;">
+                <label data-i18n="lblFreq">一日投与分割回数</label>
+                <div class="freq-grid">
+                  <label class="radio-pill"><input type="radio" name="freq" value="1" /><span data-i18n="freq1">1回/日</span></label>
+                  <label class="radio-pill"><input type="radio" name="freq" value="2" /><span data-i18n="freq2">2回/日</span></label>
+                  <label class="radio-pill"><input type="radio" name="freq" value="3" checked /><span data-i18n="freq3">3回/日</span></label>
+                  <label class="radio-pill"><input type="radio" name="freq" value="4" /><span data-i18n="freq4">4回/日</span></label>
+                  <label class="radio-pill"><input type="radio" name="freq" value="5" /><span data-i18n="freq5">5回/日</span></label>
+                  <label class="radio-pill"><input type="radio" name="freq" value="continuous" /><span data-i18n="freqCont">持続</span></label>
+                </div>
+              </div>
+
+              <!-- Required Formula Category Selection -->
+              <div id="formulaScopeBox" class="scope-box unselected">
+                <div style="font-size:12.5px; font-weight:700; color:var(--text);">
+                  <span data-i18n="lblFormulaScope">処方対象の栄養剤区分（いずれか1つ選択）</span><span class="req-badge" data-i18n="reqBadge">必須</span>
+                </div>
+                <div class="scope-grid" role="radiogroup" aria-required="true">
+                  <label class="scope-pill">
+                    <input type="radio" name="formulaScope" value="rx_only" required />
+                    <span data-i18n="scopeRxOnly">1. 医薬品処方のみ</span>
+                  </label>
+                  <label class="scope-pill">
+                    <input type="radio" name="formulaScope" value="food_only" required />
+                    <span data-i18n="scopeFoodOnly">2. 食品栄養剤のみ</span>
+                  </label>
+                  <label class="scope-pill">
+                    <input type="radio" name="formulaScope" value="both" required />
+                    <span data-i18n="scopeBoth">3. 双方併用可</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title"><span class="step-badge" data-i18n="badgeIn3">入力3</span> <span data-i18n="secIn3">病態栄養考慮項目（複数選択可）</span></h2>
+            </div>
+            <div class="card-body">
+              <div class="condition-grid">
+                <label class="cond-item">
+                  <input type="checkbox" id="condDm" value="dm" />
+                  <div>
+                    <span class="cond-label" data-i18n="condDm">糖尿病</span>
+                    <span class="cond-desc" data-i18n="condDmDesc">糖質制限・食物繊維配慮</span>
+                  </div>
+                </label>
+                <label class="cond-item">
+                  <input type="checkbox" id="condCopd" value="copd" />
+                  <div>
+                    <span class="cond-label" data-i18n="condCopd">慢性呼吸不全</span>
+                    <span class="cond-desc" data-i18n="condCopdDesc">呼吸商(RQ)≒0.7を目標</span>
+                  </div>
+                </label>
+                <label class="cond-item">
+                  <input type="checkbox" id="condCkd" value="ckd" />
+                  <div>
+                    <span class="cond-label" data-i18n="condCkd">慢性腎機能障害</span>
+                    <span class="cond-desc" data-i18n="condCkdDesc">ステージ別 K・P・蛋白制限</span>
+                  </div>
+                </label>
+                <label class="cond-item">
+                  <input type="checkbox" id="condHtn" value="htn" />
+                  <div>
+                    <span class="cond-label" data-i18n="condHtn">高血圧症</span>
+                    <span class="cond-desc" data-i18n="condHtnDesc">ナトリウム(食塩)制限</span>
+                  </div>
+                </label>
+                <label class="cond-item">
+                  <input type="checkbox" id="condChf" value="chf" />
+                  <div>
+                    <span class="cond-label" data-i18n="condChf">慢性心不全</span>
+                    <span class="cond-desc" data-i18n="condChfDesc">Na制限＋水分制限</span>
+                  </div>
+                </label>
+                <label class="cond-item">
+                  <input type="checkbox" id="condWarfarin" value="warfarin" />
+                  <div>
+                    <span class="cond-label" data-i18n="condWarfarin">ワーファリン内服中</span>
+                    <span class="cond-desc" data-i18n="condWarfarinDesc">ビタミンK制限・一定化</span>
+                  </div>
+                </label>
+              </div>
+
+              <div id="ckdStageBox" class="ckd-stage-box">
+                <div class="field" style="margin-bottom:0;">
+                  <label for="ckdStageSelect" data-i18n="lblCkdStage">慢性腎機能障害（CKD）ステージを選択</label>
+                  <select id="ckdStageSelect">
+                    <option value="G3a" data-i18n="ckdG3a">G3a（K≤2000mg / P≤900mg / 蛋白0.8-1.0g/kg）</option>
+                    <option value="G3b" selected data-i18n="ckdG3b">G3b（K≤2000mg / P≤800mg / 蛋白0.6-0.8g/kg）</option>
+                    <option value="G4" data-i18n="ckdG4">G4（K≤1500mg / P≤750mg / 蛋白0.6-0.8g/kg）</option>
+                    <option value="G5" data-i18n="ckdG5">G5 保存期（K≤1500mg / P≤700mg / 蛋白0.6-0.8g/kg）</option>
+                    <option value="G5D" data-i18n="ckdG5D">G5D 透析中（K≤1500mg / P≤800mg / 水分制限 / 蛋白0.9-1.2g/kg）</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: OUTPUT 1 & OUTPUT 2 -->
+        <div>
+          <!-- OUTPUT 1 -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title"><span class="step-badge" data-i18n="badgeOut1">出力1</span> <span data-i18n="secOut1">栄養アセスメント・必要栄養需要量</span></h2>
+              <div class="no-print" style="display:flex; align-items:center; gap:8px;">
+                <span style="font-size:12px; color:var(--text-muted); font-weight:600;" data-i18n="lblRecovAdd">回復付加量:</span>
+                <div class="segmented" id="recoveryAddGroup">
+                  <button type="button" data-add="200">+200kcal</button>
+                  <button type="button" data-add="300" class="active">+300kcal</button>
+                  <button type="button" data-add="400">+400kcal</button>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div id="patientStrip" class="patient-strip"></div>
+
+              <div class="target-compare-grid">
+                <div id="maintTargetBox" class="target-box"></div>
+                <div id="recovTargetBox" class="target-box recovery"></div>
+              </div>
+
+              <div id="constraintsSummary" class="constraints-box"></div>
+            </div>
+          </div>
+
+          <!-- OUTPUT 2 -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title"><span class="step-badge" data-i18n="badgeOut2">出力2</span> <span data-i18n="secOut2">経腸栄養 処方例提案（3パターン）</span></h2>
+              <div class="mode-switch-bar no-print">
+                <span id="activeScopeBadge" class="scope-badge-pill unselected">未選択</span>
+                <div class="segmented" id="proposalTargetMode">
+                  <button type="button" data-mode="maint" class="active" data-i18n="modeMaint">現状維持目標で提案</button>
+                  <button type="button" data-mode="recov" data-i18n="modeRecov">回復目標(+付加)で提案</button>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div id="proposalContainer" class="proposal-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PRODUCT MASTER -->
+    <section id="panelMaster" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="masterAddTitle">市販栄養食品の追加（院内採用品・濃厚流動食など）</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <select id="commercialPresetSelect" style="width:auto; font-size:12.5px;">
+              <option value="" data-i18n="tplPlaceholder">参考テンプレートをフォームに読込...</option>
+              <option value="meibalance" data-i18n="tplMeibalance">メイバランスMiniカップ (125mL / 200kcal)</option>
+              <option value="glucerna" data-i18n="tplGlucerna">グルセルナ-REX 参考例 (200mL / 200kcal・糖質制限)</option>
+              <option value="pulmocare" data-i18n="tplPulmocare">プルモケア-Ex 参考例 (250mL / 375kcal・高脂質RQ配慮)</option>
+              <option value="renalen" data-i18n="tplRenalen">リーナレンMP 参考例 (125mL / 200kcal・低K/低P腎臓病用)</option>
+            </select>
+            <button id="btnExportJson" class="btn btn-outline btn-sm" type="button" data-i18n="btnExportJson">マスターJSON書出</button>
+            <label class="btn btn-outline btn-sm" style="margin:0;">
+              <span data-i18n="btnImportJson">JSON読込</span>
+              <input id="inputImportJson" type="file" accept=".json" style="display:none;" />
+            </label>
+          </div>
+        </div>
+        <div class="card-body">
+          <p style="margin:0 0 12px; font-size:12.5px; color:var(--text-muted);" data-i18n="masterIntro">
+            入院中の患者さん向けに、院内採用の市販栄養食品（濃厚流動食・病態別流動食・ゼリー等）を自由に追加できます。追加した製品はブラウザに自動保存され、処方提案の候補に即座に反映されます。※参考テンプレートの数値は代表例ですので、実使用時は採用品の栄養成分表示に合わせて調整してください。
+          </p>
+          <form id="addProductForm">
+            <div class="form-grid-3">
+              <div class="field">
+                <label for="newName" data-i18n="fName">製品名 *</label>
+                <input id="newName" type="text" required placeholder="例：メイバランスMiniカップ" />
+              </div>
+              <div class="field">
+                <label for="newUnitLabel" data-i18n="fUnit">1単位の表記 *</label>
+                <input id="newUnitLabel" type="text" required placeholder="例：1本(125mL) / 1袋(200mL)" />
+              </div>
+              <div class="field">
+                <label for="newForm" data-i18n="fForm">剤形・投与経路 *</label>
+                <select id="newForm">
+                  <option value="liquid" data-i18n="formLiquid">液剤（経口・経管・持続可）</option>
+                  <option value="semi_solid" data-i18n="formSemi">半固形・ゼリー（ボーラス専用・持続不可）</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="field">
+                <label for="newKcal" data-i18n="fKcal">エネルギー (kcal/単位) *</label>
+                <input id="newKcal" type="number" step="0.1" min="1" required placeholder="200" />
+              </div>
+              <div class="field">
+                <label for="newProtein" data-i18n="fProt">たんぱく質 (g) *</label>
+                <input id="newProtein" type="number" step="0.01" min="0" required placeholder="7.5" />
+              </div>
+              <div class="field">
+                <label for="newFat" data-i18n="fFat">脂質 (g) *</label>
+                <input id="newFat" type="number" step="0.01" min="0" required placeholder="5.6" />
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="field">
+                <label for="newCarb" data-i18n="fCarb">糖質 (g) *</label>
+                <input id="newCarb" type="number" step="0.01" min="0" required placeholder="29.3" />
+              </div>
+              <div class="field">
+                <label for="newFiber" data-i18n="fFiber">食物繊維 (g)</label>
+                <input id="newFiber" type="number" step="0.1" min="0" value="0" />
+              </div>
+              <div class="field">
+                <label for="newWater" data-i18n="fWater">水分量 (mL) *</label>
+                <input id="newWater" type="number" step="0.1" min="0" required placeholder="93.7" />
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="field">
+                <label for="newNa" data-i18n="fNa">ナトリウム (mg) *</label>
+                <input id="newNa" type="number" step="0.1" min="0" required placeholder="110" />
+              </div>
+              <div class="field">
+                <label for="newK" data-i18n="fK">カリウム (mg) *</label>
+                <input id="newK" type="number" step="0.1" min="0" required placeholder="120" />
+              </div>
+              <div class="field">
+                <label for="newP" data-i18n="fP">リン (mg) *</label>
+                <input id="newP" type="number" step="0.1" min="0" required placeholder="140" />
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="field">
+                <label for="newVitK" data-i18n="fVitK">ビタミンK (μg) *</label>
+                <input id="newVitK" type="number" step="0.1" min="0" required placeholder="10" />
+              </div>
+              <div class="field">
+                <label for="newNote" data-i18n="fNote">特徴・メモ</label>
+                <input id="newNote" type="text" placeholder="例：高脂質・低糖質 / 低K・低P設計" />
+              </div>
+              <div class="field" style="justify-content:flex-end;">
+                <button type="submit" class="btn btn-primary" style="height:38px;" data-i18n="btnAddLineup">ラインナップに追加</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="masterListTitle">登録済み製剤・市販栄養食品一覧（1単位あたり成分）</h2>
+          <span style="font-size:12px; color:var(--text-muted);" data-i18n="masterListHint">チェックONの製品が処方提案の候補になります</span>
+        </div>
+        <div class="card-body" style="padding:0;">
+          <div class="table-wrap">
+            <table class="master-table">
+              <thead>
+                <tr>
+                  <th data-i18n="thUse">使用</th>
+                  <th data-i18n="thName">製品名</th>
+                  <th data-i18n="thCat">区分 / 規格</th>
+                  <th data-i18n="thKcal">熱量<br>(kcal)</th>
+                  <th data-i18n="thProt">蛋白<br>(g)</th>
+                  <th data-i18n="thFat">脂質<br>(g)</th>
+                  <th data-i18n="thCarb">糖質<br>(g)</th>
+                  <th data-i18n="thRq">推定<br>RQ</th>
+                  <th data-i18n="thWater">水分<br>(mL)</th>
+                  <th>Na<br>(mg)</th>
+                  <th>K<br>(mg)</th>
+                  <th>P<br>(mg)</th>
+                  <th>VitK<br>(μg)</th>
+                  <th data-i18n="thAction">操作</th>
+                </tr>
+              </thead>
+              <tbody id="masterTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REFERENCES FOOTER -->
+    <footer class="ref-footer">
+      <h4 data-i18n="refTitle">成分データ出典・臨床利用上の注意</h4>
+      <p style="margin:0 0 6px;" data-i18n="refNote">
+        本アプリは医療従事者の栄養管理検討を支援するツールです。最終的な処方決定は患者さんの血液検査値（電解質・腎機能・血糖・PT-INR等）、消化管機能、水分出納、アレルギー歴（牛乳・大豆等）を確認の上、主治医・管理栄養士・薬剤師の判断で行ってください。標準搭載7製剤の成分値は各添付文書に基づいています。
+      </p>
+      <ul>
+        <li>エンシュア・リキッド (Ensure Liquid)：<a href="https://www.kegg.jp/medicus-bin/japic_med_product?id=00002007">KEGG MEDICUS 医療用医薬品情報</a> / <a href="https://dam.abbott.com/ja-jp/our-products/ani/ens.pdf">アボットジャパン添付文書</a></li>
+        <li>エンシュア・H (Ensure H)：<a href="https://www.kegg.jp/medicus-bin/japic_med_product?id=00003759">KEGG MEDICUS 医療用医薬品情報</a> / <a href="https://dam.abbott.com/ja-jp/our-products/ani/enh.pdf">アボットジャパン添付文書</a></li>
+        <li>ラコールNF配合経腸用液 (Racol-NF Liquid)：<a href="https://www.kegg.jp/medicus-bin/japic_med_product?id=00059706">KEGG MEDICUS 医療用医薬品情報</a> / <a href="https://www.kegg.jp/medicus-bin/japic_med_product?id=00059706">成分・水分詳細</a></li>
+        <li>ラコールNF配合経腸用半固形剤 (Racol-NF Semi-Solid)：<a href="https://www.kegg.jp/medicus-bin/japic_med?japic_code=00062730">KEGG MEDICUS 医療用医薬品情報</a> / <a href="https://www.hsp.ehime-u.ac.jp/medicine/wp-content/uploads/202505-2DInews.pdf">愛媛大学医学部附属病院DIニュース（販売中止・切替情報）</a></li>
+        <li>エネーボ配合経腸用液 (Enevo)：<a href="https://www.kegg.jp/medicus-bin/japic_med_product?id=00062732">KEGG MEDICUS 医療用医薬品情報</a> / <a href="https://www.kegg.jp/medicus-bin/japic_med?japic_code=00062732">水分・ワルファリン相互作用情報</a></li>
+        <li>イノラス配合経腸用液 (Enoras)：<a href="https://www.kegg.jp/medicus-bin/japic_med_product?id=00068009">KEGG MEDICUS 医療用医薬品情報</a> / <a href="https://www.kegg.jp/medicus-bin/japic_med?japic_code=00068009">ビタミンK2（メナテトレノン）記載</a></li>
+        <li>イノソリッド配合経腸用半固形剤 (Enosolid)：<a href="https://www.kegg.jp/medicus-bin/japic_med_product?id=00071558">KEGG MEDICUS 医療用医薬品情報</a> / <a href="https://www.kegg.jp/medicus-bin/japic_med?japic_code=00071558">フィトナジオン記載</a></li>
+      </ul>
+    </footer>
+
+    <!-- BOTTOM PDF EXPORT BAR -->
+    <section class="bottom-pdf-bar no-print">
+      <div class="bottom-pdf-info">
+        <h4 data-i18n="pdfBarTitle">栄養評価・処方提案レポートの出力</h4>
+        <p data-i18n="pdfBarDesc">現在の患者評価・必要栄養需要量・3パターンの処方提案をA4レポート形式でPDF保存（または印刷）できます。</p>
+      </div>
+      <div class="bottom-pdf-actions">
+        <button id="btnBottomCopyEhr" class="btn btn-outline" type="button" data-i18n="btnCopyEhr">カルテ用コピー</button>
+        <button id="btnExportPdf" class="btn btn-primary btn-lg" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="12" y1="18" x2="12" y2="12"></line>
+            <polyline points="9 15 12 18 15 15"></polyline>
+          </svg>
+          <span data-i18n="btnExportPdf">PDF出力（レポート保存）</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const STORAGE_KEY = 'nst_nutrition_custom_products_v1';
+      const LANG_STORAGE_KEY = 'nst_nutrition_lang_v1';
+
+      let currentLang = (() => {
+        try {
+          const saved = localStorage.getItem(LANG_STORAGE_KEY);
+          return saved === 'en' ? 'en' : 'ja';
+        } catch (e) {
+          return 'ja';
+        }
+      })();
+
+      // i18n Dictionary
+      const I18N = {
+        ja: {
+          pageTitle: 'NST 経腸栄養メニュー提案システム',
+          topBarNotice: '入院患者向け 病態栄養アセスメント・経腸栄養処方支援ツール',
+          langLabel: '表示言語 / Language:',
+          appTitle: '経腸栄養メニュー提案システム',
+          appSubtitle: '入院患者向け 病態栄養アセスメント・処方最適化ツール',
+          tabPlanner: '栄養評価・処方提案',
+          tabMaster: '製剤・市販栄養食品マスター',
+          samplePlaceholder: 'サンプル症例を選択...',
+          sampleStroke: '症例1: 脳梗塞後・回復期（体重減少あり）',
+          sampleCopdChf: '症例2: 慢性呼吸不全＋心不全（水分・RQ配慮）',
+          sampleDmCkdWf: '症例3: 糖尿病＋CKD G4＋ワーファリン内服',
+          btnCopyEhr: 'カルテ用コピー',
+          badgeIn1: '入力1',
+          secIn1: '患者基本情報・体格評価',
+          lblPatientName: '患者氏名',
+          lblSex: '性別',
+          sexMale: '男性',
+          sexFemale: '女性',
+          lblBirthDate: '生年月日',
+          lblHeight: '身長',
+          lblPreWeight: '発症前体重',
+          lblOnsetDate: '発症日',
+          lblCurrWeight: '現在（評価日）の体重',
+          lblEvalDate: '評価日',
+          badgeIn2: '入力2',
+          secIn2: '係数・蛋白質需要量・投与回数',
+          lblAf: 'Activation Factor（活動係数：AF）',
+          af10: '1.0 寝たきり/鎮静',
+          af11: '1.1 ベッド上安静',
+          af12: '1.2 ベッド外活動',
+          af13: '1.3 病棟内歩行・リハ',
+          af15: '1.5 軽労作/積極リハ',
+          af175: '1.75 高強度リハ・重労作',
+          af20: '2.0 最大負荷・極重労作',
+          lblSf: 'Stress Factor（ストレス係数：SF）',
+          sf10: '1.0 ストレスなし',
+          sf11: '1.1 軽度手術/回復期',
+          sf12: '1.2 中等度手術/骨折',
+          sf135: '1.35 感染症/褥瘡',
+          sf16: '1.6 重症敗血症/外傷',
+          sf18: '1.8 広範囲熱傷',
+          sf20: '2.0 最大負荷・極重症熱傷',
+          lblProt: '蛋白質需要量（g/kg/日）',
+          pr07: '0.7 CKD保存期(G3b-5)',
+          pr09: '0.9 維持期',
+          pr12: '1.2 高齢者/回復期',
+          pr14: '1.4 急性期/褥瘡',
+          pr17: '1.7 重症侵襲',
+          lblFreq: '一日投与分割回数',
+          freq1: '1回/日',
+          freq2: '2回/日',
+          freq3: '3回/日',
+          freq4: '4回/日',
+          freq5: '5回/日',
+          freqCont: '持続',
+          lblFormulaScope: '処方対象の栄養剤区分（いずれか1つ選択）',
+          reqBadge: '必須',
+          scopeRxOnly: '1. 医薬品処方のみ',
+          scopeFoodOnly: '2. 食品栄養剤のみ',
+          scopeBoth: '3. 双方併用可',
+          badgeIn3: '入力3',
+          secIn3: '病態栄養考慮項目（複数選択可）',
+          condDm: '糖尿病',
+          condDmDesc: '糖質制限・食物繊維配慮',
+          condCopd: '慢性呼吸不全',
+          condCopdDesc: '呼吸商(RQ)≒0.7を目標',
+          condCkd: '慢性腎機能障害',
+          condCkdDesc: 'ステージ別 K・P・蛋白制限',
+          condHtn: '高血圧症',
+          condHtnDesc: 'ナトリウム(食塩)制限',
+          condChf: '慢性心不全',
+          condChfDesc: 'Na制限＋水分制限',
+          condWarfarin: 'ワーファリン内服中',
+          condWarfarinDesc: 'ビタミンK制限・一定化',
+          lblCkdStage: '慢性腎機能障害（CKD）ステージを選択',
+          ckdG3a: 'G3a（K≤2000mg / P≤900mg / 蛋白0.8-1.0g/kg）',
+          ckdG3b: 'G3b（K≤2000mg / P≤800mg / 蛋白0.6-0.8g/kg）',
+          ckdG4: 'G4（K≤1500mg / P≤750mg / 蛋白0.6-0.8g/kg）',
+          ckdG5: 'G5 保存期（K≤1500mg / P≤700mg / 蛋白0.6-0.8g/kg）',
+          ckdG5D: 'G5D 透析中（K≤1500mg / P≤800mg / 水分制限 / 蛋白0.9-1.2g/kg）',
+          badgeOut1: '出力1',
+          secOut1: '栄養アセスメント・必要栄養需要量',
+          lblRecovAdd: '回復付加量:',
+          badgeOut2: '出力2',
+          secOut2: '経腸栄養 処方例提案（3パターン）',
+          modeMaint: '現状維持目標で提案',
+          modeRecov: '回復目標(+付加)で提案',
+          lblIncludeComm: '市販栄養食品も候補に含める',
+          masterAddTitle: '市販栄養食品の追加（院内採用品・濃厚流動食など）',
+          tplPlaceholder: '参考テンプレートをフォームに読込...',
+          tplMeibalance: 'メイバランスMiniカップ (125mL / 200kcal)',
+          tplGlucerna: 'グルセルナ-REX 参考例 (200mL / 200kcal・糖質制限)',
+          tplPulmocare: 'プルモケア-Ex 参考例 (250mL / 375kcal・高脂質RQ配慮)',
+          tplRenalen: 'リーナレンMP 参考例 (125mL / 200kcal・低K/低P腎臓病用)',
+          btnExportJson: 'マスターJSON書出',
+          btnImportJson: 'JSON読込',
+          masterIntro: '入院中の患者さん向けに、院内採用の市販栄養食品（濃厚流動食・病態別流動食・ゼリー等）を自由に追加できます。追加した製品はブラウザに自動保存され、処方提案の候補に即座に反映されます。※参考テンプレートの数値は代表例ですので、実使用時は採用品の栄養成分表示に合わせて調整してください。',
+          fName: '製品名 *',
+          fUnit: '1単位の表記 *',
+          fForm: '剤形・投与経路 *',
+          formLiquid: '液剤（経口・経管・持続可）',
+          formSemi: '半固形・ゼリー（ボーラス専用・持続不可）',
+          fKcal: 'エネルギー (kcal/単位) *',
+          fProt: 'たんぱく質 (g) *',
+          fFat: '脂質 (g) *',
+          fCarb: '糖質 (g) *',
+          fFiber: '食物繊維 (g)',
+          fWater: '水分量 (mL) *',
+          fNa: 'ナトリウム (mg) *',
+          fK: 'カリウム (mg) *',
+          fP: 'リン (mg) *',
+          fVitK: 'ビタミンK (μg) *',
+          fNote: '特徴・メモ',
+          btnAddLineup: 'ラインナップに追加',
+          masterListTitle: '登録済み製剤・市販栄養食品一覧（1単位あたり成分）',
+          masterListHint: 'チェックONの製品が処方提案の候補になります',
+          thUse: '使用',
+          thName: '製品名',
+          thCat: '区分 / 規格',
+          thKcal: '熱量<br>(kcal)',
+          thProt: '蛋白<br>(g)',
+          thFat: '脂質<br>(g)',
+          thCarb: '糖質<br>(g)',
+          thRq: '推定<br>RQ',
+          thWater: '水分<br>(mL)',
+          thAction: '操作',
+          refTitle: '成分データ出典・臨床利用上の注意',
+          refNote: '本アプリは医療従事者の栄養管理検討を支援するツールです。最終的な処方決定は患者さんの血液検査値（電解質・腎機能・血糖・PT-INR等）、消化管機能、水分出納、アレルギー歴（牛乳・大豆等）を確認の上、主治医・管理栄養士・薬剤師の判断で行ってください。標準搭載7製剤の成分値は各添付文書に基づいています。',
+          pdfBarTitle: '栄養評価・処方提案レポートの出力',
+          pdfBarDesc: '現在の患者評価・必要栄養需要量・3パターンの処方提案をA4レポート形式でPDF保存（または印刷）できます。',
+          btnExportPdf: 'PDF出力（レポート保存）'
+        },
+        en: {
+          pageTitle: 'NST Enteral Nutrition Menu Planner',
+          topBarNotice: 'Inpatient Clinical Nutrition Assessment & Enteral Formula Optimization Tool',
+          langLabel: 'Language / 表示言語:',
+          appTitle: 'Enteral Nutrition Menu Planner',
+          appSubtitle: 'Inpatient Clinical Nutrition Assessment & Prescription Optimizer',
+          tabPlanner: 'Assessment & Proposals',
+          tabMaster: 'Formulas & Commercial Products',
+          samplePlaceholder: 'Load sample case...',
+          sampleStroke: 'Case 1: Post-Stroke Recovery (Weight Loss)',
+          sampleCopdChf: 'Case 2: Chronic Respiratory Failure + CHF',
+          sampleDmCkdWf: 'Case 3: Diabetes + CKD G4 + Warfarin',
+          btnCopyEhr: 'Copy for EHR',
+          badgeIn1: 'Input 1',
+          secIn1: 'Patient Demographics & Anthropometrics',
+          lblPatientName: 'Patient Name',
+          lblSex: 'Sex',
+          sexMale: 'Male',
+          sexFemale: 'Female',
+          lblBirthDate: 'Date of Birth',
+          lblHeight: 'Height',
+          lblPreWeight: 'Pre-onset Weight',
+          lblOnsetDate: 'Onset Date',
+          lblCurrWeight: 'Current Weight (Eval)',
+          lblEvalDate: 'Evaluation Date',
+          badgeIn2: 'Input 2',
+          secIn2: 'Factors, Protein Target & Frequency',
+          lblAf: 'Activation Factor (AF)',
+          af10: '1.0 Bedridden / Sedated',
+          af11: '1.1 Bed rest',
+          af12: '1.2 Out of bed',
+          af13: '1.3 Ward walking / Rehab',
+          af15: '1.5 Light activity / Active rehab',
+          af175: '1.75 Intensive rehab / Heavy',
+          af20: '2.0 Max load / Extreme',
+          lblSf: 'Stress Factor (SF)',
+          sf10: '1.0 No stress',
+          sf11: '1.1 Minor surgery / Recovery',
+          sf12: '1.2 Moderate surgery / Fracture',
+          sf135: '1.35 Infection / Pressure ulcer',
+          sf16: '1.6 Severe sepsis / Trauma',
+          sf18: '1.8 Extensive burns',
+          sf20: '2.0 Max load / Extreme burn',
+          lblProt: 'Protein Requirement (g/kg/day)',
+          pr07: '0.7 Non-dialysis CKD (G3b-5)',
+          pr09: '0.9 Maintenance',
+          pr12: '1.2 Older adult / Recovery',
+          pr14: '1.4 Acute / Pressure ulcer',
+          pr17: '1.7 Severe catabolism',
+          lblFreq: 'Daily Administration Frequency',
+          freq1: '1x / day',
+          freq2: '2x / day',
+          freq3: '3x / day',
+          freq4: '4x / day',
+          freq5: '5x / day',
+          freqCont: 'Continuous',
+          lblFormulaScope: 'Formula Category (Select One)',
+          reqBadge: 'Required',
+          scopeRxOnly: '1. Rx Formulas Only',
+          scopeFoodOnly: '2. Commercial Foods Only',
+          scopeBoth: '3. Both Rx & Commercial',
+          badgeIn3: 'Input 3',
+          secIn3: 'Clinical Nutrition Conditions (Multi-select)',
+          condDm: 'Diabetes Mellitus',
+          condDmDesc: 'Carb restriction & fiber',
+          condCopd: 'Chronic Resp. Failure',
+          condCopdDesc: 'Target RQ ≈ 0.70',
+          condCkd: 'Chronic Kidney Disease',
+          condCkdDesc: 'Stage-based K, P & protein',
+          condHtn: 'Hypertension',
+          condHtnDesc: 'Sodium / salt restriction',
+          condChf: 'Chronic Heart Failure',
+          condChfDesc: 'Na + fluid restriction',
+          condWarfarin: 'On Warfarin Therapy',
+          condWarfarinDesc: 'Vitamin K limit & stability',
+          lblCkdStage: 'Select CKD Stage',
+          ckdG3a: 'G3a (K ≤2000mg / P ≤900mg / Prot 0.8-1.0 g/kg)',
+          ckdG3b: 'G3b (K ≤2000mg / P ≤800mg / Prot 0.6-0.8 g/kg)',
+          ckdG4: 'G4 (K ≤1500mg / P ≤750mg / Prot 0.6-0.8 g/kg)',
+          ckdG5: 'G5 Non-dialysis (K ≤1500mg / P ≤700mg / Prot 0.6-0.8 g/kg)',
+          ckdG5D: 'G5D Dialysis (K ≤1500mg / P ≤800mg / Fluid limit / Prot 0.9-1.2 g/kg)',
+          badgeOut1: 'Output 1',
+          secOut1: 'Nutrition Assessment & Daily Requirements',
+          lblRecovAdd: 'Recovery Add:',
+          badgeOut2: 'Output 2',
+          secOut2: 'Enteral Nutrition Proposals (3 Options)',
+          modeMaint: 'Maintenance Target',
+          modeRecov: 'Recovery Target (+Add)',
+          lblIncludeComm: 'Include commercial formulas',
+          masterAddTitle: 'Add Commercial Nutrition Products (Hospital Formulary)',
+          tplPlaceholder: 'Load reference template...',
+          tplMeibalance: 'MeiBalance Mini Cup (125mL / 200kcal)',
+          tplGlucerna: 'Glucerna-REX Ref (200mL / 200kcal, Low Carb)',
+          tplPulmocare: 'Pulmocare-Ex Ref (250mL / 375kcal, High Fat / Low RQ)',
+          tplRenalen: 'Renalen MP Ref (125mL / 200kcal, Low K/P Renal)',
+          btnExportJson: 'Export JSON',
+          btnImportJson: 'Import JSON',
+          masterIntro: 'Add hospital-adopted commercial nutrition formulas (oral supplements, disease-specific formulas, jellies, etc.) for inpatients. Saved automatically in your browser and immediately included in optimization. *Template values are representative; adjust to match your actual product label.',
+          fName: 'Product Name *',
+          fUnit: 'Unit Label *',
+          fForm: 'Form / Route *',
+          formLiquid: 'Liquid (Oral / Tube / Continuous OK)',
+          formSemi: 'Semi-Solid / Jelly (Bolus only, No continuous)',
+          fKcal: 'Energy (kcal/unit) *',
+          fProt: 'Protein (g) *',
+          fFat: 'Fat (g) *',
+          fCarb: 'Carbohydrate (g) *',
+          fFiber: 'Dietary Fiber (g)',
+          fWater: 'Water (mL) *',
+          fNa: 'Sodium (mg) *',
+          fK: 'Potassium (mg) *',
+          fP: 'Phosphorus (mg) *',
+          fVitK: 'Vitamin K (μg) *',
+          fNote: 'Notes / Features',
+          btnAddLineup: 'Add to Lineup',
+          masterListTitle: 'Registered Formulas & Commercial Products (per 1 unit)',
+          masterListHint: 'Checked products are included as optimization candidates',
+          thUse: 'Use',
+          thName: 'Product Name',
+          thCat: 'Type / Spec',
+          thKcal: 'Energy<br>(kcal)',
+          thProt: 'Prot<br>(g)',
+          thFat: 'Fat<br>(g)',
+          thCarb: 'Carb<br>(g)',
+          thRq: 'Est.<br>RQ',
+          thWater: 'Water<br>(mL)',
+          thAction: 'Action',
+          refTitle: 'Data Sources & Clinical Disclaimer',
+          refNote: 'This application supports clinical nutrition planning by healthcare professionals. Final prescriptions must be determined by the attending physician, registered dietitian, and pharmacist after verifying lab values (electrolytes, renal function, glucose, PT-INR), GI function, fluid balance, and allergies (milk, soy, etc.). Standard 7 Rx formula values are derived from Japanese package inserts.',
+          pdfBarTitle: 'Export Nutrition Assessment & Proposal Report',
+          pdfBarDesc: 'Save as PDF (or print) an A4 clinical report containing patient assessment, energy/macro targets, and all 3 prescription proposals.',
+          btnExportPdf: 'Export PDF (Save Report)'
+        }
+      };
+
+      // Standard 7 Rx Enteral Nutrition Products (exact package insert values per 1 unit)
+      const DEFAULT_RX_PRODUCTS = [
+        {
+          id: 'ensure_liquid',
+          name: 'エンシュア・リキッド',
+          nameEn: 'Ensure Liquid',
+          category: 'rx',
+          form: 'liquid',
+          unitLabel: '1缶(250mL)',
+          unitLabelEn: '1 can (250mL)',
+          volumeMl: 250,
+          kcal: 250,
+          protein: 8.8,
+          fat: 8.8,
+          carb: 34.3,
+          fiber: 0,
+          water: 213,
+          na: 200,
+          k: 370,
+          p: 130,
+          vitK: 17.5,
+          selenium: false,
+          note: '1.0kcal/mL・標準濃度・脂質比31.7%・セレン非配合',
+          noteEn: '1.0kcal/mL, standard density, 31.7% fat, no added Se',
+          enabled: true
+        },
+        {
+          id: 'ensure_h',
+          name: 'エンシュア・H',
+          nameEn: 'Ensure H',
+          category: 'rx',
+          form: 'liquid',
+          unitLabel: '1缶(250mL)',
+          unitLabelEn: '1 can (250mL)',
+          volumeMl: 250,
+          kcal: 375,
+          protein: 13.2,
+          fat: 13.2,
+          carb: 51.5,
+          fiber: 0,
+          water: 194,
+          na: 300,
+          k: 560,
+          p: 200,
+          vitK: 26.3,
+          selenium: false,
+          note: '1.5kcal/mL・高濃度・脂質比31.7%・浸透圧約540mOsm/L',
+          noteEn: '1.5kcal/mL, high density, 31.7% fat, ~540 mOsm/L',
+          enabled: true
+        },
+        {
+          id: 'racol_nf',
+          name: 'ラコールNF配合経腸用液',
+          nameEn: 'Racol-NF Liquid',
+          category: 'rx',
+          form: 'liquid',
+          unitLabel: '1パウチ(200mL)',
+          unitLabelEn: '1 pouch (200mL)',
+          volumeMl: 200,
+          kcal: 200,
+          protein: 8.76,
+          fat: 4.46,
+          carb: 31.24,
+          fiber: 0,
+          water: 170,
+          na: 147.6,
+          k: 276,
+          p: 88.0,
+          vitK: 12.5,
+          selenium: false,
+          note: '1.0kcal/mL・低VitK(NF設計)・低P(44mg/100kcal)・低脂質',
+          noteEn: '1.0kcal/mL, low Vit K (NF), low P (44mg/100kcal), low fat',
+          enabled: true
+        },
+        {
+          id: 'racol_nf_semi',
+          name: 'ラコールNF配合経腸用半固形剤',
+          nameEn: 'Racol-NF Semi-Solid',
+          category: 'rx',
+          form: 'semi_solid',
+          unitLabel: '1袋(300g)',
+          unitLabelEn: '1 bag (300g)',
+          volumeMl: 300,
+          kcal: 300,
+          protein: 13.14,
+          fat: 6.69,
+          carb: 46.86,
+          fiber: 0,
+          water: 228,
+          na: 221.4,
+          k: 414,
+          p: 132.0,
+          vitK: 18.75,
+          selenium: false,
+          note: '胃瘻専用半固形(6-9分/袋)・低VitK・低P ※販売中止→後継品イノソリッド',
+          noteEn: 'PEG bolus semi-solid (6-9 min/bag), low Vit K/P (*discontinued -> Enosolid)',
+          enabled: true
+        },
+        {
+          id: 'enevo',
+          name: 'エネーボ配合経腸用液',
+          nameEn: 'Enevo Liquid',
+          category: 'rx',
+          form: 'liquid',
+          unitLabel: '1缶(250mL)',
+          unitLabelEn: '1 can (250mL)',
+          volumeMl: 250,
+          kcal: 300,
+          protein: 13.5,
+          fat: 9.6,
+          carb: 39.6,
+          fiber: 1.7,
+          water: 203,
+          na: 230,
+          k: 300,
+          p: 250,
+          vitK: 29.0,
+          selenium: true,
+          note: '1.2kcal/mL・高蛋白(18%)・比較的低K(100mg/100kcal)・セレン/カルニチン配合',
+          noteEn: '1.2kcal/mL, high protein (18%), lower K (100mg/100kcal), Se & carnitine',
+          enabled: true
+        },
+        {
+          id: 'enoras',
+          name: 'イノラス配合経腸用液',
+          nameEn: 'Enoras Liquid',
+          category: 'rx',
+          form: 'liquid',
+          unitLabel: '1袋(187.5mL)',
+          unitLabelEn: '1 pouch (187.5mL)',
+          volumeMl: 187.5,
+          kcal: 300,
+          protein: 12.0,
+          fat: 9.66,
+          carb: 39.79,
+          fiber: 3.0,
+          water: 140,
+          na: 270,
+          k: 551,
+          p: 333.4,
+          vitK: 24.99,
+          selenium: true,
+          note: '1.6kcal/mL最高濃度(水分制限に有利)・3袋で微量元素充足・イヌリン/MCT/ω3配合',
+          noteEn: '1.6kcal/mL highest density (fluid restriction), trace elements in 3 bags, inulin/MCT/ω3',
+          enabled: true
+        },
+        {
+          id: 'enosolid',
+          name: 'イノソリッド配合経腸用半固形剤',
+          nameEn: 'Enosolid Semi-Solid',
+          category: 'rx',
+          form: 'semi_solid',
+          unitLabel: '1袋(300g)',
+          unitLabelEn: '1 bag (300g)',
+          volumeMl: 300,
+          kcal: 300,
+          protein: 13.5,
+          fat: 8.34,
+          carb: 41.25,
+          fiber: 3.0,
+          water: 228,
+          na: 393,
+          k: 552,
+          p: 333.6,
+          vitK: 24.99,
+          selenium: true,
+          note: '胃瘻専用半固形(ラコール半固形後継)・3袋で微量元素充足・イヌリン/DHA配合・Naやや高',
+          noteEn: 'PEG bolus semi-solid (Racol successor), trace elements in 3 bags, inulin/DHA, higher Na',
+          enabled: true
+        }
+      ];
+
+      const COMMERCIAL_TEMPLATES = {
+        meibalance: {
+          name: 'メイバランスMiniカップ（参考値）',
+          unitLabel: '1本(125mL)',
+          form: 'liquid',
+          kcal: 200, protein: 7.5, fat: 5.6, carb: 29.3, fiber: 2.5,
+          water: 93.7, na: 110, k: 120, p: 140, vitK: 10,
+          note: '1.6kcal/mL・少量高エネルギー・低Na/低K傾向（市販濃厚流動食）'
+        },
+        glucerna: {
+          name: 'グルセルナ-REX（参考値）',
+          unitLabel: '1パック(200mL)',
+          form: 'liquid',
+          kcal: 200, protein: 8.4, fat: 11.2, carb: 15.6, fiber: 2.8,
+          water: 169, na: 186, k: 312, p: 140, vitK: 16,
+          note: '糖質制限設計（糖質約33%・高MUFA脂質約50%）・血糖管理配慮'
+        },
+        pulmocare: {
+          name: 'プルモケア-Ex（参考値）',
+          unitLabel: '1缶(250mL)',
+          form: 'liquid',
+          kcal: 375, protein: 15.6, fat: 23.3, carb: 26.4, fiber: 0,
+          water: 196, na: 328, k: 490, p: 263, vitK: 25,
+          note: '1.5kcal/mL・高脂質(約55%)/低糖質(約28%)・慢性呼吸不全RQ配慮'
+        },
+        renalen: {
+          name: 'リーナレンMP（参考値）',
+          unitLabel: '1パック(125mL)',
+          form: 'liquid',
+          kcal: 200, protein: 7.0, fat: 5.6, carb: 30.4, fiber: 1.0,
+          water: 94, na: 140, k: 120, p: 120, vitK: 14,
+          note: '1.6kcal/mL・低カリウム/低リン・水分制限配慮（腎臓病用流動食）'
+        }
+      };
+
+      const CKD_LIMITS = {
+        G3a: { labelJa: 'CKD G3a', labelEn: 'CKD G3a', maxK: 2000, maxP: 900, maxNa: 2360, protRange: [0.8, 1.0], waterLimit: null },
+        G3b: { labelJa: 'CKD G3b', labelEn: 'CKD G3b', maxK: 2000, maxP: 800, maxNa: 2360, protRange: [0.6, 0.8], waterLimit: null },
+        G4:  { labelJa: 'CKD G4',  labelEn: 'CKD G4',  maxK: 1500, maxP: 750, maxNa: 2360, protRange: [0.6, 0.8], waterLimit: null },
+        G5:  { labelJa: 'CKD G5(保存期)', labelEn: 'CKD G5 (Non-dialysis)', maxK: 1500, maxP: 700, maxNa: 2360, protRange: [0.6, 0.8], waterLimit: null },
+        G5D: { labelJa: 'CKD G5D(透析)',  labelEn: 'CKD G5D (Dialysis)',    maxK: 1500, maxP: 800, maxNa: 2360, protRange: [0.9, 1.2], waterLimit: 1200 }
+      };
+
+      // App State
+      let customProducts = loadCustomProducts();
+      let rxEnabledMap = {};
+      DEFAULT_RX_PRODUCTS.forEach(p => { rxEnabledMap[p.id] = true; });
+
+      let recoveryAddKcal = 300;
+      let proposalMode = 'maint';
+      let latestReportData = null;
+
+      function isEn() { return currentLang === 'en'; }
+      function prodName(p) { return (isEn() && p.nameEn) ? p.nameEn : p.name; }
+      function prodUnit(p) { return (isEn() && p.unitLabelEn) ? p.unitLabelEn : p.unitLabel; }
+      function prodNote(p) { return (isEn() && p.noteEn) ? p.noteEn : (p.note || ''); }
+      function ckdLabel(stage) { return isEn() ? CKD_LIMITS[stage].labelEn : CKD_LIMITS[stage].labelJa; }
+
+      function applyStaticTranslations() {
+        const dict = I18N[currentLang];
+        document.documentElement.lang = currentLang;
+        document.title = dict.pageTitle;
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key] !== undefined) {
+            if (dict[key].includes('<br>')) el.innerHTML = dict[key];
+            else el.textContent = dict[key];
+          }
+        });
+        document.getElementById('langBtnJa').classList.toggle('active', currentLang === 'ja');
+        document.getElementById('langBtnEn').classList.toggle('active', currentLang === 'en');
+      }
+
+      function loadCustomProducts() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveCustomProducts() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(customProducts));
+        } catch (e) {}
+      }
+
+      function getAllProducts() {
+        const rx = DEFAULT_RX_PRODUCTS.map(p => ({ ...p, enabled: rxEnabledMap[p.id] !== false }));
+        return [...rx, ...customProducts];
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function calcAge(birthStr, evalStr) {
+        if (!birthStr || !evalStr) return 70;
+        const b = new Date(birthStr);
+        const e = new Date(evalStr);
+        if (isNaN(b.getTime()) || isNaN(e.getTime())) return 70;
+        let age = e.getFullYear() - b.getFullYear();
+        const m = e.getMonth() - b.getMonth();
+        if (m < 0 || (m === 0 && e.getDate() < b.getDate())) age--;
+        return Math.max(0, Math.min(120, age));
+      }
+
+      function calcDaysBetween(startStr, endStr) {
+        if (!startStr || !endStr) return null;
+        const s = new Date(startStr);
+        const e = new Date(endStr);
+        if (isNaN(s.getTime()) || isNaN(e.getTime())) return null;
+        return Math.round((e - s) / (1000 * 60 * 60 * 24));
+      }
+
+      function calcProductRQ(p) {
+        const pKcal = p.protein * 4;
+        const fKcal = p.fat * 9;
+        const cKcal = p.carb * 4;
+        const tot = pKcal + fKcal + cKcal;
+        if (tot <= 0) return 0.85;
+        return (cKcal * 1.0 + fKcal * 0.7 + pKcal * 0.8) / tot;
+      }
+
+      function syncPresetChips(sliderId) {
+        const val = parseFloat(document.getElementById(sliderId).value);
+        const group = document.querySelector(`.preset-chips[data-target="${sliderId}"]`);
+        if (!group) return;
+        group.querySelectorAll('.preset-chip').forEach(c => {
+          c.classList.toggle('active', Math.abs(parseFloat(c.dataset.val) - val) < 0.001);
+        });
+      }
+
+      function scopeLabel(scope) {
+        if (scope === 'rx_only') return isEn() ? '1. Rx Formulas Only' : '1. 医薬品処方のみ';
+        if (scope === 'food_only') return isEn() ? '2. Commercial Foods Only' : '2. 食品栄養剤のみ';
+        if (scope === 'both') return isEn() ? '3. Both Rx & Commercial' : '3. 双方併用可';
+        return isEn() ? 'Not selected (Required)' : '未選択（必須）';
+      }
+
+      function readInputs() {
+        const name = document.getElementById('patientName').value.trim() || (isEn() ? '(Unnamed)' : '（未入力）');
+        const sex = document.querySelector('input[name="sex"]:checked').value;
+        const birthDate = document.getElementById('birthDate').value;
+        const heightCm = Math.max(100, parseFloat(document.getElementById('heightCm').value) || 160);
+        const preWeightKg = Math.max(20, parseFloat(document.getElementById('preWeightKg').value) || 55);
+        const onsetDate = document.getElementById('onsetDate').value;
+        const currWeightKg = Math.max(20, parseFloat(document.getElementById('currWeightKg').value) || 50);
+        const evalDate = document.getElementById('evalDate').value;
+        const af = parseFloat(document.getElementById('afSlider').value) || 1.2;
+        const sf = parseFloat(document.getElementById('sfSlider').value) || 1.1;
+        const protPerKg = parseFloat(document.getElementById('protSlider').value) || 1.2;
+        const freq = document.querySelector('input[name="freq"]:checked').value;
+        const scopeEl = document.querySelector('input[name="formulaScope"]:checked');
+        const formulaScope = scopeEl ? scopeEl.value : '';
+
+        const conditions = {
+          dm: document.getElementById('condDm').checked,
+          copd: document.getElementById('condCopd').checked,
+          ckd: document.getElementById('condCkd').checked,
+          htn: document.getElementById('condHtn').checked,
+          chf: document.getElementById('condChf').checked,
+          warfarin: document.getElementById('condWarfarin').checked
+        };
+        const ckdStage = document.getElementById('ckdStageSelect').value;
+
+        const age = calcAge(birthDate, evalDate);
+        const daysSinceOnset = calcDaysBetween(onsetDate, evalDate);
+
+        return {
+          name, sex, birthDate, age, heightCm, preWeightKg, onsetDate,
+          currWeightKg, evalDate, daysSinceOnset, af, sf, protPerKg, freq,
+          formulaScope, conditions, ckdStage
+        };
+      }
+
+      function computeTargets(inp) {
+        const hM = inp.heightCm / 100;
+        const currBmi = inp.currWeightKg / (hM * hM);
+        const preBmi = inp.preWeightKg / (hM * hM);
+        const weightDiff = inp.currWeightKg - inp.preWeightKg;
+        const weightLossPct = inp.preWeightKg > 0 ? ((inp.preWeightKg - inp.currWeightKg) / inp.preWeightKg) * 100 : 0;
+
+        const bee = inp.sex === 'male'
+          ? 66.47 + 13.75 * inp.currWeightKg + 5.00 * inp.heightCm - 6.76 * inp.age
+          : 655.10 + 9.56 * inp.currWeightKg + 1.85 * inp.heightCm - 4.68 * inp.age;
+
+        const teeMaint = Math.max(600, bee * inp.af * inp.sf);
+        const teeRecov = teeMaint + recoveryAddKcal;
+
+        const buildMacroPlan = (totalKcal, weightForKg) => {
+          const protG = inp.protPerKg * weightForKg;
+          let protPct = (protG * 4 / totalKcal) * 100;
+          protPct = Math.min(35, Math.max(8, protPct));
+          const remPct = 100 - protPct;
+
+          let fatPct = 25;
+          let carbPct = remPct - fatPct;
+
+          if (inp.conditions.copd) {
+            fatPct = Math.min(50, Math.max(42, remPct * 0.56));
+            carbPct = remPct - fatPct;
+          } else if (inp.conditions.dm) {
+            carbPct = Math.min(45, remPct * 0.55);
+            fatPct = remPct - carbPct;
+          }
+
+          const fatG = (totalKcal * (fatPct / 100)) / 9;
+          const carbG = (totalKcal * (carbPct / 100)) / 4;
+          const targetRQ = (carbPct * 1.0 + fatPct * 0.7 + protPct * 0.8) / 100;
+
+          return {
+            kcal: totalKcal,
+            proteinG: protG,
+            proteinPerKg: protG / inp.currWeightKg,
+            proteinPct: protPct,
+            fatG,
+            fatPerKg: fatG / inp.currWeightKg,
+            fatPct,
+            carbG,
+            carbPerKg: carbG / inp.currWeightKg,
+            carbPct,
+            targetRQ
+          };
+        };
+
+        const maint = buildMacroPlan(teeMaint, inp.currWeightKg);
+        const recov = buildMacroPlan(teeRecov, inp.currWeightKg);
+
+        const limits = {
+          maxNa: null,
+          maxK: null,
+          maxP: null,
+          maxWater: null,
+          limitVitK: false,
+          targetRQ: null,
+          alerts: []
+        };
+
+        if (inp.conditions.htn || inp.conditions.chf) limits.maxNa = 2360;
+        if (inp.conditions.chf) limits.maxWater = 1200;
+
+        if (inp.conditions.ckd) {
+          const ckd = CKD_LIMITS[inp.ckdStage];
+          limits.maxK = ckd.maxK;
+          limits.maxP = ckd.maxP;
+          limits.maxNa = limits.maxNa ? Math.min(limits.maxNa, ckd.maxNa) : ckd.maxNa;
+          if (ckd.waterLimit) {
+            limits.maxWater = limits.maxWater ? Math.min(limits.maxWater, ckd.waterLimit) : ckd.waterLimit;
+          }
+          if (inp.protPerKg > ckd.protRange[1] + 0.05) {
+            limits.alerts.push(isEn()
+              ? `Guideline protein target for ${ckdLabel(inp.ckdStage)} is ${ckd.protRange[0]}–${ckd.protRange[1]} g/kg/day, while current setting is ${inp.protPerKg.toFixed(2)} g/kg/day (adjust unless acute catabolism requires higher intake).`
+              : `${ckdLabel(inp.ckdStage)}の推奨蛋白質目安は ${ckd.protRange[0]}〜${ckd.protRange[1]} g/kg/日 ですが、現在 ${inp.protPerKg.toFixed(2)} g/kg に設定されています（急性期・異化亢進でない場合はスライダー調整をご検討ください）。`
+            );
+          }
+        }
+        if (inp.conditions.copd) limits.targetRQ = 0.72;
+        if (inp.conditions.warfarin) limits.limitVitK = true;
+
+        if (inp.freq === 'continuous') {
+          limits.alerts.push(isEn()
+            ? 'Continuous administration selected: PEG bolus-only semi-solid formulas (Racol-NF Semi-Solid, Enosolid, etc.) are automatically excluded.'
+            : '「持続」投与が選択されているため、胃瘻ボーラス専用の半固形剤（ラコールNF半固形・イノソリッド等）は自動的に候補から除外しています。'
+          );
+        }
+        if (weightLossPct >= 5 && inp.daysSinceOnset !== null && inp.daysSinceOnset <= 90) {
+          limits.alerts.push(isEn()
+            ? `Significant weight loss (${weightLossPct.toFixed(1)}% over ${inp.daysSinceOnset} days since onset): monitor for Refeeding Syndrome and titrate up gradually toward the recovery goal.`
+            : `発症から${inp.daysSinceOnset}日で ${weightLossPct.toFixed(1)}% の体重減少が認められます（低栄養リスク）。再栄養症候群（Refeeding syndrome）に注意し、初期は少量から漸増して回復目標へ到達させてください。`
+          );
+        }
+        if (inp.af * inp.sf >= 2.4) {
+          limits.alerts.push(isEn()
+            ? `High combined factor (AF × SF = ${(inp.af * inp.sf).toFixed(2)}): verify GI tolerance, glycemic control, and avoid overfeeding.`
+            : `高負荷設定（AF × SF = ${(inp.af * inp.sf).toFixed(2)}）が適用されています。消化管耐容性・血糖上昇・過剰投与（Overfeeding）に留意してください。`
+          );
+        }
+
+        return { currBmi, preBmi, weightDiff, weightLossPct, bee, maint, recov, limits };
+      }
+
+      function sumCombo(items) {
+        const t = {
+          kcal: 0, protein: 0, fat: 0, carb: 0, fiber: 0,
+          water: 0, na: 0, k: 0, p: 0, vitK: 0,
+          totalUnits: 0, totalVol: 0, hasSemiSolid: false, hasLiquid: false,
+          hasSelenium: false, hasCommercial: false
+        };
+        for (const { product: pr, qty } of items) {
+          t.kcal += pr.kcal * qty;
+          t.protein += pr.protein * qty;
+          t.fat += pr.fat * qty;
+          t.carb += pr.carb * qty;
+          t.fiber += (pr.fiber || 0) * qty;
+          t.water += pr.water * qty;
+          t.na += pr.na * qty;
+          t.k += pr.k * qty;
+          t.p += pr.p * qty;
+          t.vitK += pr.vitK * qty;
+          t.totalUnits += qty;
+          t.totalVol += (pr.volumeMl || pr.water) * qty;
+          if (pr.form === 'semi_solid') t.hasSemiSolid = true;
+          else t.hasLiquid = true;
+          if (pr.selenium) t.hasSelenium = true;
+          if (pr.category === 'commercial') t.hasCommercial = true;
+        }
+        const macroKcal = t.protein * 4 + t.fat * 9 + t.carb * 4 || 1;
+        t.pPct = (t.protein * 4 / macroKcal) * 100;
+        t.fPct = (t.fat * 9 / macroKcal) * 100;
+        t.cPct = (t.carb * 4 / macroKcal) * 100;
+        t.estRQ = (t.cPct * 1.0 + t.fPct * 0.7 + t.pPct * 0.8) / 100;
+        t.saltG = (t.na * 2.54) / 1000;
+        return t;
+      }
+
+      function evaluateCombo(items, target, inp, limits, mode) {
+        const t = sumCombo(items);
+        let loss = 0;
+
+        const kcalErr = Math.abs(t.kcal - target.kcal) / target.kcal;
+        loss += kcalErr * 52;
+        if (kcalErr > 0.12) loss += (kcalErr - 0.12) * 80;
+
+        const protErr = Math.abs(t.protein - target.proteinG) / Math.max(target.proteinG, 25);
+        loss += protErr * 32;
+        if (inp.conditions.ckd && inp.ckdStage !== 'G5D') {
+          const maxProt = CKD_LIMITS[inp.ckdStage].protRange[1] * inp.currWeightKg;
+          if (t.protein > maxProt) loss += ((t.protein - maxProt) / maxProt) * 35;
+        }
+
+        loss += Math.abs(t.fPct - target.fatPct) * 0.45;
+        loss += Math.abs(t.cPct - target.carbPct) * 0.45;
+
+        if (inp.conditions.dm) {
+          if (t.cPct > 45) loss += (t.cPct - 45) * 1.6;
+          if (t.fiber > 0) loss -= Math.min(5, t.fiber * 0.45);
+        }
+        if (inp.conditions.copd) {
+          loss += Math.abs(t.estRQ - 0.70) * 170;
+        }
+        if (limits.maxNa !== null) {
+          if (t.na > limits.maxNa) loss += ((t.na - limits.maxNa) / limits.maxNa) * 55 + 8;
+          else loss += (t.na / limits.maxNa) * 4;
+        }
+        if (limits.maxK !== null) {
+          if (t.k > limits.maxK) loss += ((t.k - limits.maxK) / limits.maxK) * 65 + 10;
+          else loss += (t.k / limits.maxK) * 5;
+        }
+        if (limits.maxP !== null) {
+          if (t.p > limits.maxP) loss += ((t.p - limits.maxP) / limits.maxP) * 65 + 10;
+          else loss += (t.p / limits.maxP) * 5;
+        }
+        if (limits.maxWater !== null) {
+          if (t.water > limits.maxWater) loss += ((t.water - limits.maxWater) / limits.maxWater) * 55 + 8;
+          else loss += (t.water / limits.maxWater) * 6;
+        }
+        if (limits.limitVitK) {
+          const vitKPer100 = (t.vitK / Math.max(t.kcal, 1)) * 100;
+          loss += vitKPer100 * 2.2;
+          if (t.vitK > 100) loss += ((t.vitK - 100) / 100) * 20;
+        }
+
+        if (mode === 'p2') {
+          if (t.hasLiquid && t.hasSemiSolid) loss += 6;
+          if (inp.freq !== 'continuous' && t.totalUnits % parseInt(inp.freq, 10) === 0) loss -= 2.2;
+        } else if (mode === 'p1') {
+          if (inp.freq !== 'continuous' && t.totalUnits % parseInt(inp.freq, 10) === 0) loss -= 1.8;
+        }
+
+        if (t.hasSelenium) loss -= 1.0;
+
+        return { loss, totals: t };
+      }
+
+      function generateProposals(inp, calc) {
+        if (!inp.formulaScope) {
+          return { needScope: true };
+        }
+        const target = proposalMode === 'recov' ? calc.recov : calc.maint;
+        const limits = calc.limits;
+
+        let pool = getAllProducts().filter(p => p.enabled);
+        if (inp.formulaScope === 'rx_only') {
+          pool = pool.filter(p => p.category === 'rx');
+        } else if (inp.formulaScope === 'food_only') {
+          pool = pool.filter(p => p.category === 'commercial');
+          if (pool.length === 0) {
+            return { needCommercial: true };
+          }
+        }
+        if (inp.freq === 'continuous') pool = pool.filter(p => p.form !== 'semi_solid');
+
+        if (pool.length === 0) {
+          return {
+            error: isEn()
+              ? 'No eligible formulas enabled for the selected category and administration route. Check Product Master or frequency.'
+              : '選択された栄養剤区分および投与経路に適合する有効な製剤がありません。マスター設定または投与方法を確認してください。'
+          };
+        }
+
+        const minKcal = Math.max(200, target.kcal * 0.72);
+        const maxKcal = target.kcal * 1.28;
+
+        // Proposal 1: Best Single Product (allow up to 24 units for extreme AF/SF=2.0 high-load cases)
+        let bestP1 = null;
+        for (const p of pool) {
+          const maxQ = Math.min(24, Math.max(1, Math.ceil(maxKcal / p.kcal)));
+          for (let q = 1; q <= maxQ; q++) {
+            const k = p.kcal * q;
+            if (k < minKcal && q < maxQ) continue;
+            if (k > maxKcal && q > 1) continue;
+            const items = [{ product: p, qty: q }];
+            const res = evaluateCombo(items, target, inp, limits, 'p1');
+            if (!bestP1 || res.loss < bestP1.loss) bestP1 = { items, ...res };
+          }
+        }
+
+        // Proposal 2: Best Practical 2-Product Combination
+        let bestP2 = null;
+        for (let i = 0; i < pool.length; i++) {
+          for (let j = i + 1; j < pool.length; j++) {
+            const pA = pool[i], pB = pool[j];
+            const maxA = Math.min(18, Math.floor(maxKcal / pA.kcal));
+            for (let qA = 1; qA <= maxA; qA++) {
+              const remMin = minKcal - pA.kcal * qA;
+              const remMax = maxKcal - pA.kcal * qA;
+              if (remMax < pB.kcal) break;
+              const minB = Math.max(1, Math.ceil(remMin / pB.kcal));
+              const maxB = Math.min(18, Math.floor(remMax / pB.kcal));
+              for (let qB = minB; qB <= maxB; qB++) {
+                const items = [{ product: pA, qty: qA }, { product: pB, qty: qB }];
+                const res = evaluateCombo(items, target, inp, limits, 'p2');
+                if (!bestP2 || res.loss < bestP2.loss) bestP2 = { items, ...res };
+              }
+            }
+          }
+        }
+
+        // Proposal 3: Optimal 3-Product Combination
+        const rankedPool = [...pool].sort((a, b) => {
+          const qA = Math.max(1, Math.round(target.kcal / a.kcal));
+          const qB = Math.max(1, Math.round(target.kcal / b.kcal));
+          return evaluateCombo([{ product: a, qty: qA }], target, inp, limits, 'p3').loss -
+                 evaluateCombo([{ product: b, qty: qB }], target, inp, limits, 'p3').loss;
+        }).slice(0, 10);
+
+        let bestP3 = null;
+        for (let i = 0; i < rankedPool.length; i++) {
+          for (let j = i + 1; j < rankedPool.length; j++) {
+            for (let k = j + 1; k < rankedPool.length; k++) {
+              const pA = rankedPool[i], pB = rankedPool[j], pC = rankedPool[k];
+              const maxA = Math.min(12, Math.floor((maxKcal - pB.kcal - pC.kcal) / pA.kcal));
+              for (let qA = 1; qA <= maxA; qA++) {
+                const maxB = Math.min(12, Math.floor((maxKcal - pA.kcal * qA - pC.kcal) / pB.kcal));
+                for (let qB = 1; qB <= maxB; qB++) {
+                  const usedKcal = pA.kcal * qA + pB.kcal * qB;
+                  const minC = Math.max(1, Math.ceil((minKcal - usedKcal) / pC.kcal));
+                  const maxC = Math.min(12, Math.floor((maxKcal - usedKcal) / pC.kcal));
+                  for (let qC = minC; qC <= maxC; qC++) {
+                    const items = [{ product: pA, qty: qA }, { product: pB, qty: qB }, { product: pC, qty: qC }];
+                    const res = evaluateCombo(items, target, inp, limits, 'p3');
+                    if (!bestP3 || res.loss < bestP3.loss) bestP3 = { items, ...res };
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        if (!bestP3) bestP3 = bestP2 || bestP1;
+        if (!bestP2) bestP2 = bestP1;
+
+        return { target, p1: bestP1, p2: bestP2, p3: bestP3 };
+      }
+
+      function buildScheduleText(items, freq, totals) {
+        if (freq === 'continuous') {
+          const rate24 = (totals.totalVol / 24).toFixed(1);
+          const rate16 = (totals.totalVol / 16).toFixed(1);
+          return isEn()
+            ? `Continuous infusion (total ${totals.totalVol.toFixed(0)} mL/day): ~${rate24} mL/hr over 24h, or ~${rate16} mL/hr over 16h`
+            : `持続投与（総液量 ${totals.totalVol.toFixed(0)} mL/日）：24時間持続なら約 ${rate24} mL/時間、16時間持続（夜間休止等）なら約 ${rate16} mL/時間 で調整`;
+        }
+        const n = parseInt(freq, 10);
+        const slots = Array.from({ length: n }, () => []);
+        let cursor = 0;
+        for (const { product, qty } of items) {
+          const shortName = prodName(product)
+            .replace('配合経腸用液', '')
+            .replace('配合経腸用半固形剤', '半固形');
+          for (let i = 0; i < qty; i++) {
+            slots[cursor % n].push(shortName);
+            cursor++;
+          }
+        }
+        const slotLabels = isEn()
+          ? (n === 1 ? ['Dose 1'] : n === 2 ? ['AM', 'PM'] : n === 3 ? ['Morning', 'Noon', 'Evening'] : n === 4 ? ['AM', 'Noon', 'PM', 'HS'] : ['1st', '2nd', '3rd', '4th', '5th'])
+          : (n === 1 ? ['1回目'] : n === 2 ? ['朝', '夕'] : n === 3 ? ['朝', '昼', '夕'] : n === 4 ? ['朝', '昼', '夕', '眠前'] : ['1回', '2回', '3回', '4回', '5回']);
+
+        const parts = slots.map((list, idx) => {
+          if (list.length === 0) return `${slotLabels[idx]}: -`;
+          const counts = {};
+          list.forEach(nm => { counts[nm] = (counts[nm] || 0) + 1; });
+          const desc = Object.entries(counts).map(([nm, c]) => `${nm}×${c}`).join(' + ');
+          return `${slotLabels[idx]}: ${desc}`;
+        });
+        return isEn()
+          ? `Split across ${n} feedings/day: ${parts.join(' / ')}`
+          : `1日${n}回分割の配分例：${parts.join(' ／ ')}`;
+      }
+
+      function buildRationale(proposal, target, inp, limits) {
+        const t = proposal.totals;
+        const notes = [];
+        const kcalDiff = t.kcal - target.kcal;
+        const kcalPct = ((t.kcal / target.kcal) * 100).toFixed(0);
+        if (isEn()) {
+          notes.push(`Energy achievement ${kcalPct}% (${kcalDiff >= 0 ? '+' : ''}${kcalDiff.toFixed(0)} kcal vs target), Protein ${t.protein.toFixed(1)} g (${(t.protein / inp.currWeightKg).toFixed(2)} g/kg).`);
+          if (inp.conditions.copd) {
+            notes.push(`Chronic Resp. Failure: Estimated RQ is ${t.estRQ.toFixed(2)} (Fat ${t.fPct.toFixed(1)}%, Carb ${t.cPct.toFixed(1)}%). Adding a high-fat commercial formula (e.g., Pulmocare) further lowers RQ toward 0.70.`);
+          }
+          if (inp.conditions.dm) {
+            notes.push(`Diabetes: Carbohydrate ratio ${t.cPct.toFixed(1)}%${t.fiber > 0 ? `, fiber/oligosaccharides ${t.fiber.toFixed(1)} g` : ''}. Monitor blood glucose and consider diabetes-specific commercial formulas if needed.`);
+          }
+          if (inp.conditions.ckd) {
+            const ckd = CKD_LIMITS[inp.ckdStage];
+            notes.push(`${ckdLabel(inp.ckdStage)}: K ${t.k.toFixed(0)} mg (limit ≤${ckd.maxK}), P ${t.p.toFixed(0)} mg (limit ≤${ckd.maxP}), Na ${t.na.toFixed(0)} mg (Salt ${t.saltG.toFixed(2)} g).`);
+          }
+          if (inp.conditions.chf) {
+            notes.push(`CHF: Formula water ${t.water.toFixed(0)} mL/day, Salt eq. ${t.saltG.toFixed(2)} g/day (account for tube flush water in total intake).`);
+          } else if (inp.conditions.htn) {
+            notes.push(`Hypertension: Salt equivalent ${t.saltG.toFixed(2)} g/day (Na ${t.na.toFixed(0)} mg, target <6.0 g).`);
+          }
+          if (inp.conditions.warfarin) {
+            notes.push(`Warfarin: Total Vitamin K ${t.vitK.toFixed(1)} μg/day. Maintain consistent daily intake and monitor PT-INR upon regimen changes.`);
+          }
+          if (t.hasSemiSolid) {
+            notes.push(`Contains semi-solid formula: requires PEG bolus administration (6–12 min/bag) with ~30 mL water flush after each dose.`);
+          }
+          if (!t.hasSelenium) {
+            notes.push(`No added selenium in selected formulas: monitor trace elements (Se, Zn, Cu) during long-term management.`);
+          }
+        } else {
+          notes.push(`エネルギー達成率 ${kcalPct}%（目標比 ${kcalDiff >= 0 ? '+' : ''}${kcalDiff.toFixed(0)} kcal）、蛋白質 ${t.protein.toFixed(1)}g（${(t.protein / inp.currWeightKg).toFixed(2)} g/kg）。`);
+          if (inp.conditions.copd) {
+            notes.push(`慢性呼吸不全配慮：推定呼吸商(RQ)は ${t.estRQ.toFixed(2)}（脂質比 ${t.fPct.toFixed(1)}%、糖質比 ${t.cPct.toFixed(1)}%）。さらにRQを0.70へ近づけるには高脂質・低糖質の市販流動食（プルモケア等）をマスター追加すると最適化精度が高まります。`);
+          }
+          if (inp.conditions.dm) {
+            notes.push(`糖尿病配慮：糖質エネルギー比 ${t.cPct.toFixed(1)}%${t.fiber > 0 ? `、食物繊維/オリゴ糖 ${t.fiber.toFixed(1)}g 含有` : ''}。血糖変動を確認し必要に応じて糖質制限流動食の併用をご検討ください。`);
+          }
+          if (inp.conditions.ckd) {
+            const ckd = CKD_LIMITS[inp.ckdStage];
+            notes.push(`${ckdLabel(inp.ckdStage)}配慮：K ${t.k.toFixed(0)}mg（目安≤${ckd.maxK}mg）、P ${t.p.toFixed(0)}mg（目安≤${ckd.maxP}mg）、Na ${t.na.toFixed(0)}mg（食塩 ${t.saltG.toFixed(2)}g）。`);
+          }
+          if (inp.conditions.chf) {
+            notes.push(`慢性心不全配慮：製剤水分量 ${t.water.toFixed(0)}mL/日、食塩相当量 ${t.saltG.toFixed(2)}g/日（フラッシュ水を含めた総水分出納を管理してください）。`);
+          } else if (inp.conditions.htn) {
+            notes.push(`高血圧配慮：食塩相当量 ${t.saltG.toFixed(2)}g/日（Na ${t.na.toFixed(0)}mg、目標6.0g未満）。`);
+          }
+          if (inp.conditions.warfarin) {
+            notes.push(`ワーファリン内服配慮：総ビタミンK ${t.vitK.toFixed(1)}μg/日。投与量を毎日一定に保ち、変更時はPT-INRをフォローしてください。`);
+          }
+          if (t.hasSemiSolid) {
+            notes.push(`半固形剤を含むため、胃瘻（PEG）からのボーラス注入（1袋6〜12分目安）を前提とし、注入後のフラッシュ水（30mL程度）を追加してください。`);
+          }
+          if (!t.hasSelenium) {
+            notes.push(`セレン非配合製剤のみのため、長期管理時は微量元素（セレン・亜鉛・銅等）の定期モニタリングを推奨します。`);
+          }
+        }
+        return notes;
+      }
+
+      function renderPrintHeader(inp, calc) {
+        const el = document.getElementById('printOnlyHeader');
+        const sexTxt = inp.sex === 'male' ? (isEn() ? 'Male' : '男性') : (isEn() ? 'Female' : '女性');
+        const freqTxt = inp.freq === 'continuous' ? (isEn() ? 'Continuous' : '持続') : (isEn() ? `${inp.freq}x/day` : `${inp.freq}回/日`);
+        el.innerHTML = isEn()
+          ? `<h2>NST Enteral Nutrition Assessment & Proposal Report</h2>
+             <p><strong>Patient:</strong> ${inp.name} (${sexTxt}, ${inp.age} y/o) | <strong>Eval Date:</strong> ${inp.evalDate} | <strong>Height:</strong> ${inp.heightCm} cm | <strong>Weight:</strong> ${inp.currWeightKg} kg (Pre-onset: ${inp.preWeightKg} kg) | <strong>AF:</strong> ${inp.af.toFixed(2)} / <strong>SF:</strong> ${inp.sf.toFixed(2)} / <strong>Prot:</strong> ${inp.protPerKg.toFixed(2)} g/kg / <strong>Freq:</strong> ${freqTxt} | <strong>Category:</strong> ${scopeLabel(inp.formulaScope)}</p>`
+          : `<h2>NST 経腸栄養アセスメント・処方提案レポート</h2>
+             <p><strong>患者氏名：</strong>${inp.name}（${sexTxt}・${inp.age}歳） ｜ <strong>評価日：</strong>${inp.evalDate} ｜ <strong>身長：</strong>${inp.heightCm} cm ｜ <strong>現在体重：</strong>${inp.currWeightKg} kg（発症前 ${inp.preWeightKg} kg） ｜ <strong>AF：</strong>${inp.af.toFixed(2)} / <strong>SF：</strong>${inp.sf.toFixed(2)} / <strong>目標蛋白：</strong>${inp.protPerKg.toFixed(2)} g/kg / <strong>投与：</strong>${freqTxt} ｜ <strong>栄養剤区分：</strong>${scopeLabel(inp.formulaScope)}</p>`;
+      }
+
+      function renderOutput1(inp, calc) {
+        document.getElementById('ageDisplay').textContent = isEn() ? `(${inp.age} y/o)` : `(${inp.age}歳)`;
+
+        const strip = document.getElementById('patientStrip');
+        const lossSign = calc.weightDiff > 0 ? '+' : '';
+        const lossColor = calc.weightLossPct >= 5 ? 'color:var(--danger);' : 'color:var(--text);';
+        const periodText = inp.daysSinceOnset !== null && inp.daysSinceOnset >= 0
+          ? (isEn() ? `${inp.daysSinceOnset}d post-onset` : `発症から ${inp.daysSinceOnset}日`)
+          : (isEn() ? 'Onset unset' : '発症日未設定');
+        const bmiCat = calc.currBmi < 18.5
+          ? (isEn() ? 'Underweight' : '低体重')
+          : calc.currBmi < 25
+            ? (isEn() ? 'Normal' : '普通体重')
+            : (isEn() ? 'Overweight / Obese' : '過体重/肥満');
+
+        strip.innerHTML = `
+          <div class="kpi-pill">
+            <div class="kpi-label">${isEn() ? 'Current BMI (Pre-onset)' : '現在 BMI（発症前）'}</div>
+            <div class="kpi-value num">${calc.currBmi.toFixed(1)} <span style="font-size:12px;font-weight:600;color:var(--text-muted);">(${calc.preBmi.toFixed(1)})</span></div>
+            <div class="kpi-sub">${bmiCat}</div>
+          </div>
+          <div class="kpi-pill">
+            <div class="kpi-label">${isEn() ? `Weight Change (${periodText})` : `体重変化（${periodText}）`}</div>
+            <div class="kpi-value num" style="${lossColor}">${lossSign}${calc.weightDiff.toFixed(1)} kg</div>
+            <div class="kpi-sub">${isEn() ? 'Loss' : '減少率'} ${calc.weightLossPct > 0 ? calc.weightLossPct.toFixed(1) + '%' : '0.0%'}</div>
+          </div>
+          <div class="kpi-pill">
+            <div class="kpi-label">${isEn() ? 'Basal Energy (BEE)' : '基礎エネルギー消費量 (BEE)'}</div>
+            <div class="kpi-value num">${Math.round(calc.bee).toLocaleString()} <span style="font-size:12px;">kcal</span></div>
+            <div class="kpi-sub">${isEn() ? 'Harris-Benedict eq.' : 'Harris-Benedict式'}</div>
+          </div>
+          <div class="kpi-pill">
+            <div class="kpi-label">${isEn() ? 'Combined Factor (AF × SF)' : '総合係数 (AF × SF)'}</div>
+            <div class="kpi-value num">${(inp.af * inp.sf).toFixed(2)}</div>
+            <div class="kpi-sub">AF ${inp.af.toFixed(2)} × SF ${inp.sf.toFixed(2)}</div>
+          </div>
+        `;
+
+        const renderTargetBox = (el, plan, title, tagText, tagCls, subNote) => {
+          el.innerHTML = `
+            <div class="target-box-head">
+              <span class="target-tag ${tagCls}">${tagText}</span>
+              <span style="font-size:11.5px;color:var(--text-muted);">${subNote}</span>
+            </div>
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
+              <div>
+                <div style="font-size:11.5px;color:var(--text-muted);font-weight:600;">${title}</div>
+                <div class="target-kcal num">${Math.round(plan.kcal).toLocaleString()} <span style="font-size:13px;font-weight:700;">${isEn() ? 'kcal/day' : 'kcal/日'}</span></div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:11px;color:var(--text-muted);">${isEn() ? 'Per kg' : '体重あたり'}</div>
+                <div class="num" style="font-size:14px;font-weight:700;">${(plan.kcal / inp.currWeightKg).toFixed(1)} kcal/kg</div>
+              </div>
+            </div>
+            <div class="pfc-bar" title="P:${plan.proteinPct.toFixed(1)}% F:${plan.fatPct.toFixed(1)}% C:${plan.carbPct.toFixed(1)}%">
+              <div class="pfc-seg-p" style="width:${plan.proteinPct.toFixed(1)}%"></div>
+              <div class="pfc-seg-f" style="width:${plan.fatPct.toFixed(1)}%"></div>
+              <div class="pfc-seg-c" style="width:${plan.carbPct.toFixed(1)}%"></div>
+            </div>
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>${isEn() ? 'Nutrient' : '栄養素'}</th>
+                  <th>${isEn() ? 'g / day' : 'g / 日'}</th>
+                  <th>g / kg</th>
+                  <th>${isEn() ? '% Energy' : '熱量比'}</th>
+                </tr>
+              </thead>
+              <tbody class="num">
+                <tr>
+                  <td><span class="dot" style="background:var(--protein-color)"></span>${isEn() ? 'Protein' : '蛋白質'}</td>
+                  <td>${plan.proteinG.toFixed(1)} g</td>
+                  <td>${plan.proteinPerKg.toFixed(2)}</td>
+                  <td>${plan.proteinPct.toFixed(1)} %</td>
+                </tr>
+                <tr>
+                  <td><span class="dot" style="background:var(--fat-color)"></span>${isEn() ? 'Fat' : '脂質'}</td>
+                  <td>${plan.fatG.toFixed(1)} g</td>
+                  <td>${plan.fatPerKg.toFixed(2)}</td>
+                  <td>${plan.fatPct.toFixed(1)} %</td>
+                </tr>
+                <tr>
+                  <td><span class="dot" style="background:var(--carb-color)"></span>${isEn() ? 'Carbohydrate' : '糖質'}</td>
+                  <td>${plan.carbG.toFixed(1)} g</td>
+                  <td>${plan.carbPerKg.toFixed(2)}</td>
+                  <td>${plan.carbPct.toFixed(1)} %</td>
+                </tr>
+              </tbody>
+            </table>
+          `;
+        };
+
+        renderTargetBox(
+          document.getElementById('maintTargetBox'),
+          calc.maint,
+          isEn() ? 'Total Energy Expenditure (TEE)' : '一日エネルギー需要量（TEE）',
+          isEn() ? 'Maintenance Target' : '現状維持目標',
+          'maint',
+          isEn() ? `Target est. RQ ${calc.maint.targetRQ.toFixed(2)}` : `目標推定RQ ${calc.maint.targetRQ.toFixed(2)}`
+        );
+
+        const recovNote = calc.weightDiff < -0.5
+          ? (isEn() ? `Toward pre-onset ${inp.preWeightKg}kg (+${recoveryAddKcal}kcal)` : `発症前体重(${inp.preWeightKg}kg)への回復促進 (+${recoveryAddKcal}kcal)`)
+          : (isEn() ? `Weight gain reference (+${recoveryAddKcal}kcal)` : `体重増加・回復参考値 (+${recoveryAddKcal}kcal)`);
+        renderTargetBox(
+          document.getElementById('recovTargetBox'),
+          calc.recov,
+          isEn() ? 'Recovery Energy Target' : '回復付加エネルギー量',
+          isEn() ? `Recovery (+${recoveryAddKcal}kcal)` : `回復目標 (+${recoveryAddKcal}kcal)`,
+          'recov',
+          recovNote
+        );
+
+        const cBox = document.getElementById('constraintsSummary');
+        const tags = [];
+        if (inp.conditions.dm) tags.push(`<span class="c-badge info">${isEn() ? 'Diabetes: Carb ≤45% target & fiber' : '糖尿病：糖質比 ≤45%目安・食物繊維重視'}</span>`);
+        if (inp.conditions.copd) tags.push(`<span class="c-badge info">${isEn() ? 'Resp. Failure: Target RQ ≈0.70 (High Fat / Low Carb)' : '慢性呼吸不全：目標RQ ≒0.70（高脂質・低糖質）'}</span>`);
+        if (inp.conditions.ckd) {
+          const ckd = CKD_LIMITS[inp.ckdStage];
+          tags.push(`<span class="c-badge warn">${ckdLabel(inp.ckdStage)}: K ≤${ckd.maxK}mg / P ≤${ckd.maxP}mg / ${isEn() ? 'Salt <6g' : '食塩 <6g'}</span>`);
+        }
+        if (inp.conditions.htn) tags.push(`<span class="c-badge warn">${isEn() ? 'Hypertension: Na <2,360mg (Salt <6.0g)' : '高血圧症：Na <2,360mg（食塩相当量 <6.0g）'}</span>`);
+        if (inp.conditions.chf) tags.push(`<span class="c-badge warn">${isEn() ? 'CHF: Na <2,360mg + Fluid ≤1,200mL target' : '慢性心不全：Na <2,360mg ＋ 水分制限 ≤1,200mL目安'}</span>`);
+        if (inp.conditions.warfarin) tags.push(`<span class="c-badge warn">${isEn() ? 'Warfarin: Low & consistent daily Vitamin K' : 'ワーファリン内服：低ビタミンK優先・日内一定量管理'}</span>`);
+
+        if (tags.length === 0) {
+          tags.push(`<span class="c-badge">${isEn() ? 'No specific restrictions (Standard PFC balance & full-nutrient optimization)' : '特記事項なし（標準PFCバランス・全成分総合評価）'}</span>`);
+        }
+
+        const alertsHtml = calc.limits.alerts.map(a => `<div class="alert-note">⚠ ${a}</div>`).join('');
+        cBox.innerHTML = `
+          <div class="constraints-title">${isEn() ? 'Active Clinical Nutrition Rules' : '適用中の病態栄養ルール'}</div>
+          <div class="constraint-tags">${tags.join('')}</div>
+          ${alertsHtml}
+        `;
+      }
+
+      function renderOutput2(inp, calc, res) {
+        const container = document.getElementById('proposalContainer');
+        if (res.needScope) {
+          container.innerHTML = `
+            <div class="empty-state-box">
+              <h4>${isEn() ? 'Required: Select Formula Category' : '必須項目：処方対象の栄養剤区分を選択してください'}</h4>
+              <p>${isEn()
+                ? 'Please select one of the three options (1. Rx Only / 2. Commercial Foods Only / 3. Both) in Input 2 on the left, or choose directly below to generate the 3 prescription proposals.'
+                : '左側の「入力2：処方対象の栄養剤区分」または下のボタンから、いずれか1つを選択すると3パターンの処方提案が表示されます。'}</p>
+              <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline" data-quick-scope="rx_only">${isEn() ? '1. Rx Formulas Only' : '1. 医薬品処方のみ'}</button>
+                <button type="button" class="btn btn-outline" data-quick-scope="food_only">${isEn() ? '2. Commercial Foods Only' : '2. 食品栄養剤のみ'}</button>
+                <button type="button" class="btn btn-primary" data-quick-scope="both">${isEn() ? '3. Both Rx & Commercial' : '3. 双方併用可'}</button>
+              </div>
+            </div>
+          `;
+          container.querySelectorAll('[data-quick-scope]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const target = document.querySelector(`input[name="formulaScope"][value="${btn.dataset.quickScope}"]`);
+              if (target) {
+                target.checked = true;
+                updateAll();
+              }
+            });
+          });
+          return;
+        }
+        if (res.needCommercial) {
+          container.innerHTML = `
+            <div class="empty-state-box info">
+              <h4>${isEn() ? 'No Commercial Nutrition Foods Registered' : '市販の食品栄養剤が登録されていません'}</h4>
+              <p>${isEn()
+                ? 'You selected "2. Commercial Foods Only", but no enabled commercial formulas are in the master list yet. Open the Product Master tab to add formulas (or load a reference template).'
+                : '「2. 食品栄養剤のみ」が選択されていますが、有効な市販栄養食品が未登録です。製剤・市販栄養食品マスターから採用品（または参考テンプレート）を追加してください。'}</p>
+              <button type="button" class="btn btn-primary" id="btnJumpMaster">${isEn() ? 'Open Commercial Product Master' : '製剤・市販栄養食品マスターを開く'}</button>
+            </div>
+          `;
+          const jumpBtn = document.getElementById('btnJumpMaster');
+          if (jumpBtn) jumpBtn.addEventListener('click', () => document.getElementById('tabBtnMaster').click());
+          return;
+        }
+        if (res.error) {
+          container.innerHTML = `<div class="alert-note">${res.error}</div>`;
+          return;
+        }
+
+        const configs = [
+          {
+            key: 'p1', cls: 'p1',
+            title: isEn() ? 'Proposal 1: Single-Formula Regimen (Simple & Practical)' : '提案 1：単一処方（シンプル・運用重視）',
+            subtitle: isEn() ? 'Single formula to minimize administration errors and simplify ward/home nursing care.' : '単一製剤で構成し、病棟・在宅でも誤投与リスクが少なく管理しやすい処方例',
+            data: res.p1
+          },
+          {
+            key: 'p2', cls: 'p2',
+            title: isEn() ? 'Proposal 2: Practical 2-Formula Combination (Balanced)' : '提案 2：現実的な複数処方（2剤併用・バランス重視）',
+            subtitle: isEn() ? 'Easy-to-prescribe 2-formula combination improving macro balance and clinical constraints.' : '現実的に処方・オーダーしやすい2製剤の組み合わせで栄養バランスと病態適合性を改善',
+            data: res.p2
+          },
+          {
+            key: 'p3', cls: 'p3',
+            title: isEn() ? 'Proposal 3: Optimal Multi-Formula Regimen (Precision Fit)' : '提案 3：病態最適カスタム処方（多剤精密最適化）',
+            subtitle: isEn() ? 'More complex multi-formula regimen achieving the closest fit across all nutrients and disease constraints.' : '処方は複雑になるが、全成分（熱量・PFC・RQ・Na・K・P・VitK・水分）で最も患者病態に適合',
+            data: res.p3
+          }
+        ];
+
+        const target = res.target;
+        const limits = calc.limits;
+
+        container.innerHTML = configs.map(cfg => {
+          const prop = cfg.data;
+          const t = prop.totals;
+          const fitScore = Math.max(40, Math.min(99, Math.round(100 - prop.loss * 0.9)));
+          const scoreCls = fitScore >= 82 ? 'score-high' : fitScore >= 68 ? 'score-mid' : 'score-low';
+
+          const rxHtml = prop.items.map(({ product, qty }) => `
+            <div class="rx-pill ${product.category === 'commercial' ? 'commercial' : ''}">
+              <div>
+                <div class="rx-name">${prodName(product)}</div>
+                <div class="rx-meta">${prodUnit(product)} / ${product.kcal}kcal</div>
+              </div>
+              <div class="rx-qty num">× ${qty}</div>
+            </div>
+          `).join('');
+
+          const schedText = buildScheduleText(prop.items, inp.freq, t);
+          const rationales = buildRationale(prop, target, inp, limits);
+
+          const kcalDiffPct = Math.abs(t.kcal - target.kcal) / target.kcal;
+          const kcalCls = kcalDiffPct <= 0.08 ? 'ok' : kcalDiffPct <= 0.15 ? 'warn' : 'over';
+          const protDiffPct = Math.abs(t.protein - target.proteinG) / Math.max(target.proteinG, 20);
+          const protCls = protDiffPct <= 0.12 ? 'ok' : protDiffPct <= 0.22 ? 'warn' : 'over';
+          const rqCls = !inp.conditions.copd ? 'ok' : (t.estRQ <= 0.78 ? 'ok' : t.estRQ <= 0.85 ? 'warn' : 'over');
+          const naCls = !limits.maxNa ? 'ok' : (t.na <= limits.maxNa ? 'ok' : 'over');
+          const kCls = !limits.maxK ? 'ok' : (t.k <= limits.maxK ? 'ok' : 'over');
+          const pCls = !limits.maxP ? 'ok' : (t.p <= limits.maxP ? 'ok' : 'over');
+          const waterCls = !limits.maxWater ? 'ok' : (t.water <= limits.maxWater ? 'ok' : 'over');
+          const vitKCls = !limits.limitVitK ? 'ok' : (t.vitK <= 100 ? 'ok' : t.vitK <= 140 ? 'warn' : 'over');
+
+          return `
+            <article class="proposal-card ${cfg.cls}">
+              <div class="proposal-head">
+                <div class="proposal-title-group">
+                  <h3>${cfg.title}</h3>
+                  <p>${cfg.subtitle}</p>
+                </div>
+                <span class="score-chip ${scoreCls} num">${isEn() ? 'Fit Score' : '適合スコア'} ${fitScore} / 100</span>
+              </div>
+              <div class="proposal-body">
+                <div class="rx-items">${rxHtml}</div>
+                <div class="schedule-box"><strong>${isEn() ? 'Schedule:' : '投与スケジュール案：'}</strong> ${schedText}</div>
+
+                <div class="pfc-bar" title="P:${t.pPct.toFixed(1)}% F:${t.fPct.toFixed(1)}% C:${t.cPct.toFixed(1)}%">
+                  <div class="pfc-seg-p" style="width:${t.pPct.toFixed(1)}%"></div>
+                  <div class="pfc-seg-f" style="width:${t.fPct.toFixed(1)}%"></div>
+                  <div class="pfc-seg-c" style="width:${t.cPct.toFixed(1)}%"></div>
+                </div>
+
+                <div class="nutrient-grid num">
+                  <div class="nut-cell ${kcalCls}">
+                    <div class="nut-label">${isEn() ? 'Energy' : 'エネルギー'}</div>
+                    <div class="nut-val">${t.kcal.toFixed(0)} kcal</div>
+                    <div class="nut-sub">${isEn() ? 'Target' : '目標比'} ${((t.kcal / target.kcal) * 100).toFixed(0)}%</div>
+                  </div>
+                  <div class="nut-cell ${protCls}">
+                    <div class="nut-label">${isEn() ? 'Protein' : '蛋白質'}</div>
+                    <div class="nut-val">${t.protein.toFixed(1)} g</div>
+                    <div class="nut-sub">${(t.protein / inp.currWeightKg).toFixed(2)}g/kg (${t.pPct.toFixed(1)}%)</div>
+                  </div>
+                  <div class="nut-cell">
+                    <div class="nut-label">${isEn() ? 'Fat' : '脂質'}</div>
+                    <div class="nut-val">${t.fat.toFixed(1)} g</div>
+                    <div class="nut-sub">${(t.fat / inp.currWeightKg).toFixed(2)}g/kg (${t.fPct.toFixed(1)}%)</div>
+                  </div>
+                  <div class="nut-cell">
+                    <div class="nut-label">${isEn() ? 'Carbohydrate' : '糖質'}</div>
+                    <div class="nut-val">${t.carb.toFixed(1)} g</div>
+                    <div class="nut-sub">${(t.carb / inp.currWeightKg).toFixed(2)}g/kg (${t.cPct.toFixed(1)}%)</div>
+                  </div>
+                  <div class="nut-cell ${rqCls}">
+                    <div class="nut-label">${isEn() ? 'Est. RQ' : '推定呼吸商 (RQ)'}</div>
+                    <div class="nut-val">${t.estRQ.toFixed(2)}</div>
+                    <div class="nut-sub">${inp.conditions.copd ? (isEn() ? 'Goal ≈0.70' : '目標 ≒0.70') : (isEn() ? 'Std 0.80-0.88' : '標準 0.80-0.88')}</div>
+                  </div>
+                  <div class="nut-cell ${waterCls}">
+                    <div class="nut-label">${isEn() ? 'Water' : '製剤水分量'}</div>
+                    <div class="nut-val">${t.water.toFixed(0)} mL</div>
+                    <div class="nut-sub">${limits.maxWater ? (isEn() ? 'Limit ≤' : '制限目安 ≤') + limits.maxWater : (isEn() ? '+ flush water' : 'フラッシュ水別途')}</div>
+                  </div>
+                  <div class="nut-cell ${naCls}">
+                    <div class="nut-label">${isEn() ? 'Na / Salt Eq.' : 'Na / 食塩相当量'}</div>
+                    <div class="nut-val">${t.saltG.toFixed(2)} g</div>
+                    <div class="nut-sub">Na ${t.na.toFixed(0)} mg</div>
+                  </div>
+                  <div class="nut-cell ${kCls}">
+                    <div class="nut-label">${isEn() ? 'Potassium (K)' : 'カリウム (K)'}</div>
+                    <div class="nut-val">${t.k.toFixed(0)} mg</div>
+                    <div class="nut-sub">${limits.maxK ? (isEn() ? 'Limit ≤' : '目安 ≤') + limits.maxK + 'mg' : (isEn() ? 'No limit' : '制限なし')}</div>
+                  </div>
+                  <div class="nut-cell ${pCls}">
+                    <div class="nut-label">${isEn() ? 'Phosphorus (P)' : 'リン (P)'}</div>
+                    <div class="nut-val">${t.p.toFixed(0)} mg</div>
+                    <div class="nut-sub">${limits.maxP ? (isEn() ? 'Limit ≤' : '目安 ≤') + limits.maxP + 'mg' : (isEn() ? 'No limit' : '制限なし')}</div>
+                  </div>
+                  <div class="nut-cell ${vitKCls}">
+                    <div class="nut-label">${isEn() ? 'Vitamin K' : 'ビタミンK'}</div>
+                    <div class="nut-val">${t.vitK.toFixed(1)} μg</div>
+                    <div class="nut-sub">${limits.limitVitK ? (isEn() ? 'Warfarin alert' : 'ワーファリン注意') : (isEn() ? 'Standard' : '標準')}</div>
+                  </div>
+                </div>
+
+                <ul class="rationale-list">
+                  ${rationales.map(r => `<li>${r}</li>`).join('')}
+                </ul>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderMasterTable() {
+        const all = getAllProducts();
+        document.getElementById('masterCountBadge').textContent = all.length;
+        const tbody = document.getElementById('masterTableBody');
+        tbody.innerHTML = '';
+
+        all.forEach(p => {
+          const tr = document.createElement('tr');
+          const rq = calcProductRQ(p);
+          const typeBadge = p.category === 'rx'
+            ? `<span class="type-badge type-rx">${isEn() ? 'Rx' : '医療用'}</span>`
+            : `<span class="type-badge type-food">${isEn() ? 'Commercial' : '市販食品'}</span>`;
+          const formBadge = p.form === 'semi_solid'
+            ? ` <span class="type-badge type-semi">${isEn() ? 'Semi-solid' : '半固形'}</span>`
+            : '';
+
+          tr.innerHTML = `
+            <td><input type="checkbox" data-toggle-id="${p.id}" ${p.enabled ? 'checked' : ''} style="width:16px;height:16px;accent-color:var(--primary);cursor:pointer;" /></td>
+            <td>
+              <div style="font-weight:700;">${prodName(p)}</div>
+              <div style="font-size:11px;color:var(--text-muted);white-space:normal;max-width:260px;">${prodNote(p)}</div>
+            </td>
+            <td>${typeBadge}${formBadge}<div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${prodUnit(p)}</div></td>
+            <td class="num" style="font-weight:700;">${p.kcal}</td>
+            <td class="num">${p.protein}</td>
+            <td class="num">${p.fat}</td>
+            <td class="num">${p.carb}</td>
+            <td class="num">${rq.toFixed(2)}</td>
+            <td class="num">${p.water}</td>
+            <td class="num">${p.na}</td>
+            <td class="num">${p.k}</td>
+            <td class="num">${p.p}</td>
+            <td class="num">${p.vitK}</td>
+            <td>
+              ${p.category === 'commercial'
+                ? `<button type="button" class="btn btn-danger-outline btn-sm" data-delete-id="${p.id}">${isEn() ? 'Delete' : '削除'}</button>`
+                : `<span style="font-size:11px;color:var(--text-muted);">${isEn() ? 'Standard' : '標準'}</span>`}
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function updateAll() {
+        const inp = readInputs();
+        document.querySelectorAll('.cond-item').forEach(el => {
+          const cb = el.querySelector('input[type="checkbox"]');
+          el.classList.toggle('checked', cb.checked);
+        });
+        document.getElementById('ckdStageBox').classList.toggle('visible', inp.conditions.ckd);
+
+        // Update required formula scope visual state & Output 2 badge
+        const scopeBox = document.getElementById('formulaScopeBox');
+        if (scopeBox) scopeBox.classList.toggle('unselected', !inp.formulaScope);
+        const scopeBadge = document.getElementById('activeScopeBadge');
+        if (scopeBadge) {
+          scopeBadge.textContent = scopeLabel(inp.formulaScope);
+          scopeBadge.classList.toggle('unselected', !inp.formulaScope);
+        }
+
+        document.getElementById('afVal').textContent = inp.af.toFixed(2);
+        document.getElementById('sfVal').textContent = inp.sf.toFixed(2);
+        document.getElementById('protVal').textContent = `${inp.protPerKg.toFixed(2)} g/kg`;
+        syncPresetChips('afSlider');
+        syncPresetChips('sfSlider');
+        syncPresetChips('protSlider');
+
+        const calc = computeTargets(inp);
+        const proposals = generateProposals(inp, calc);
+        latestReportData = { inp, calc, proposals };
+
+        renderPrintHeader(inp, calc);
+        renderOutput1(inp, calc);
+        renderOutput2(inp, calc, proposals);
+      }
+
+      function buildEhrText() {
+        if (!latestReportData) return '';
+        const { inp, calc, proposals } = latestReportData;
+        const condNames = [];
+        if (inp.conditions.dm) condNames.push(isEn() ? 'Diabetes' : '糖尿病');
+        if (inp.conditions.copd) condNames.push(isEn() ? 'Chronic Resp. Failure' : '慢性呼吸不全');
+        if (inp.conditions.ckd) condNames.push(ckdLabel(inp.ckdStage));
+        if (inp.conditions.htn) condNames.push(isEn() ? 'Hypertension' : '高血圧症');
+        if (inp.conditions.chf) condNames.push(isEn() ? 'CHF' : '慢性心不全');
+        if (inp.conditions.warfarin) condNames.push(isEn() ? 'Warfarin' : 'ワーファリン内服中');
+
+        const lines = isEn() ? [
+          `[NST Enteral Nutrition Assessment & Proposals] Eval Date: ${inp.evalDate}`,
+          `Patient: ${inp.name} (${inp.sex === 'male' ? 'Male' : 'Female'} / ${inp.age} y/o)`,
+          `Anthropometrics: Ht ${inp.heightCm}cm / Wt ${inp.currWeightKg}kg (BMI ${calc.currBmi.toFixed(1)}) / Pre-onset ${inp.preWeightKg}kg (BMI ${calc.preBmi.toFixed(1)}, Loss ${calc.weightLossPct.toFixed(1)}%)`,
+          `Factors: AF ${inp.af.toFixed(2)} x SF ${inp.sf.toFixed(2)} / Protein ${inp.protPerKg.toFixed(2)} g/kg / Freq: ${inp.freq === 'continuous' ? 'Continuous' : inp.freq + 'x/day'}`,
+          `Formula Category: ${scopeLabel(inp.formulaScope)}`,
+          `Conditions: ${condNames.length ? condNames.join(', ') : 'None'}`,
+          ``,
+          `■ Daily Targets (BEE: ${Math.round(calc.bee)} kcal)`,
+          `- Maintenance TEE: ${Math.round(calc.maint.kcal)} kcal/d | P ${calc.maint.proteinG.toFixed(1)}g(${calc.maint.proteinPct.toFixed(1)}%) / F ${calc.maint.fatG.toFixed(1)}g(${calc.maint.fatPct.toFixed(1)}%) / C ${calc.maint.carbG.toFixed(1)}g(${calc.maint.carbPct.toFixed(1)}%)`,
+          `- Recovery (+${recoveryAddKcal}kcal): ${Math.round(calc.recov.kcal)} kcal/d | P ${calc.recov.proteinG.toFixed(1)}g(${calc.recov.proteinPct.toFixed(1)}%) / F ${calc.recov.fatG.toFixed(1)}g(${calc.recov.fatPct.toFixed(1)}%) / C ${calc.recov.carbG.toFixed(1)}g(${calc.recov.carbPct.toFixed(1)}%)`,
+          ``,
+          `■ Proposals (Target: ${proposalMode === 'recov' ? 'Recovery' : 'Maintenance'})`
+        ] : [
+          `【NST 経腸栄養評価・処方提案】評価日: ${inp.evalDate}`,
+          `患者: ${inp.name}（${inp.sex === 'male' ? '男性' : '女性'} / ${inp.age}歳）`,
+          `体格: 身長 ${inp.heightCm}cm / 現在体重 ${inp.currWeightKg}kg (BMI ${calc.currBmi.toFixed(1)}) / 発症前 ${inp.preWeightKg}kg (BMI ${calc.preBmi.toFixed(1)}, 減少率 ${calc.weightLossPct.toFixed(1)}%)`,
+          `係数: AF ${inp.af.toFixed(2)} × SF ${inp.sf.toFixed(2)} / 目標蛋白 ${inp.protPerKg.toFixed(2)} g/kg / 投与: ${inp.freq === 'continuous' ? '持続' : inp.freq + '回/日'}`,
+          `栄養剤区分: ${scopeLabel(inp.formulaScope)}`,
+          `病態考慮: ${condNames.length ? condNames.join('、') : 'なし'}`,
+          ``,
+          `■ 必要栄養需要量（BEE: ${Math.round(calc.bee)} kcal）`,
+          `・現状維持 TEE: ${Math.round(calc.maint.kcal)} kcal/日 | P ${calc.maint.proteinG.toFixed(1)}g(${calc.maint.proteinPct.toFixed(1)}%) / F ${calc.maint.fatG.toFixed(1)}g(${calc.maint.fatPct.toFixed(1)}%) / C ${calc.maint.carbG.toFixed(1)}g(${calc.maint.carbPct.toFixed(1)}%)`,
+          `・回復目標 (+${recoveryAddKcal}kcal): ${Math.round(calc.recov.kcal)} kcal/日 | P ${calc.recov.proteinG.toFixed(1)}g(${calc.recov.proteinPct.toFixed(1)}%) / F ${calc.recov.fatG.toFixed(1)}g(${calc.recov.fatPct.toFixed(1)}%) / C ${calc.recov.carbG.toFixed(1)}g(${calc.recov.carbPct.toFixed(1)}%)`,
+          ``,
+          `■ 処方提案（対象: ${proposalMode === 'recov' ? '回復目標' : '現状維持目標'}）`
+        ];
+
+        if (!proposals.error && !proposals.needScope && !proposals.needCommercial) {
+          const labels = isEn()
+            ? [['Proposal 1 (Single)', proposals.p1], ['Proposal 2 (Practical 2-Formula)', proposals.p2], ['Proposal 3 (Optimal Custom)', proposals.p3]]
+            : [['提案1(単一)', proposals.p1], ['提案2(現実的2剤)', proposals.p2], ['提案3(最適カスタム)', proposals.p3]];
+          labels.forEach(([label, p]) => {
+            const rx = p.items.map(x => `${prodName(x.product)} ×${x.qty}`).join(' + ');
+            const t = p.totals;
+            lines.push(`- ${label}: ${rx}`);
+            lines.push(`  [${t.kcal.toFixed(0)}kcal / P:${t.protein.toFixed(1)}g(${t.pPct.toFixed(0)}%) F:${t.fat.toFixed(1)}g(${t.fPct.toFixed(0)}%) C:${t.carb.toFixed(1)}g(${t.cPct.toFixed(0)}%) / RQ:${t.estRQ.toFixed(2)} / Water:${t.water.toFixed(0)}mL / Salt:${t.saltG.toFixed(2)}g / K:${t.k.toFixed(0)}mg / P:${t.p.toFixed(0)}mg / VitK:${t.vitK.toFixed(1)}μg]`);
+          });
+        } else if (proposals.needScope) {
+          lines.push(isEn() ? '- Formula category not yet selected.' : '・栄養剤区分が未選択です。');
+        }
+        return lines.join('\n');
+      }
+
+      function copyEhrHandler() {
+        const text = buildEhrText();
+        const msg = isEn() ? 'Copied EHR summary to clipboard' : 'カルテ貼付用テキストをコピーしました';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(msg));
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast(msg);
+        }
+      }
+
+      function exportPdfHandler() {
+        document.getElementById('tabBtnPlanner').click();
+        const inp = readInputs();
+        if (!inp.formulaScope) {
+          showToast(isEn()
+            ? 'Please select a required Formula Category (1–3) before exporting PDF.'
+            : 'PDF出力前に、必須項目「処方対象の栄養剤区分（1〜3）」を選択してください。'
+          );
+          const box = document.getElementById('formulaScopeBox');
+          if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        const safeName = (inp.name || 'Patient').replace(/[\\/:*?"<>|\s]+/g, '_');
+        const origTitle = document.title;
+        document.title = `NST_Nutrition_Report_${safeName}_${inp.evalDate || ''}`;
+        showToast(isEn()
+          ? 'Opening PDF export dialog (choose "Save as PDF")'
+          : 'PDF出力ダイアログを開きます（「PDFに保存」を選択してください）'
+        );
+        setTimeout(() => {
+          window.print();
+          setTimeout(() => { document.title = origTitle; }, 500);
+        }, 120);
+      }
+
+      // Language Switch Listeners
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentLang = btn.dataset.lang;
+          try { localStorage.setItem(LANG_STORAGE_KEY, currentLang); } catch (e) {}
+          applyStaticTranslations();
+          renderMasterTable();
+          updateAll();
+        });
+      });
+
+      // Tab Switching
+      document.getElementById('tabBtnPlanner').addEventListener('click', () => {
+        document.getElementById('tabBtnPlanner').classList.add('active');
+        document.getElementById('tabBtnMaster').classList.remove('active');
+        document.getElementById('panelPlanner').classList.add('active');
+        document.getElementById('panelMaster').classList.remove('active');
+      });
+
+      document.getElementById('tabBtnMaster').addEventListener('click', () => {
+        document.getElementById('tabBtnMaster').classList.add('active');
+        document.getElementById('tabBtnPlanner').classList.remove('active');
+        document.getElementById('panelMaster').classList.add('active');
+        document.getElementById('panelPlanner').classList.remove('active');
+        renderMasterTable();
+      });
+
+      document.getElementById('panelPlanner').addEventListener('input', updateAll);
+      document.getElementById('panelPlanner').addEventListener('change', updateAll);
+
+      // Slider Preset Chips
+      document.querySelectorAll('.preset-chips').forEach(group => {
+        const targetId = group.dataset.target;
+        group.addEventListener('click', e => {
+          const btn = e.target.closest('.preset-chip');
+          if (!btn) return;
+          document.getElementById(targetId).value = btn.dataset.val;
+          updateAll();
+        });
+      });
+
+      // Recovery kcal selector
+      document.getElementById('recoveryAddGroup').addEventListener('click', e => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        recoveryAddKcal = parseInt(btn.dataset.add, 10);
+        document.querySelectorAll('#recoveryAddGroup button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        updateAll();
+      });
+
+      // Proposal target mode switch
+      document.getElementById('proposalTargetMode').addEventListener('click', e => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        proposalMode = btn.dataset.mode;
+        document.querySelectorAll('#proposalTargetMode button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        updateAll();
+      });
+
+      // Sample cases
+      document.getElementById('sampleCaseSelect').addEventListener('change', e => {
+        const v = e.target.value;
+        if (!v) return;
+        const setCheck = (id, val) => { document.getElementById(id).checked = val; };
+        setCheck('condDm', false); setCheck('condCopd', false); setCheck('condCkd', false);
+        setCheck('condHtn', false); setCheck('condChf', false); setCheck('condWarfarin', false);
+
+        // Ensure a valid required formula scope is selected when loading a sample case
+        if (!document.querySelector('input[name="formulaScope"]:checked')) {
+          document.querySelector('input[name="formulaScope"][value="both"]').checked = true;
+        }
+
+        if (v === 'stroke') {
+          document.getElementById('patientName').value = isEn() ? 'Taro Yamada' : '山田 太郎';
+          document.querySelector('input[name="sex"][value="male"]').checked = true;
+          document.getElementById('birthDate').value = '1950-05-15';
+          document.getElementById('heightCm').value = '165';
+          document.getElementById('preWeightKg').value = '60';
+          document.getElementById('onsetDate').value = '2026-11-20';
+          document.getElementById('currWeightKg').value = '54';
+          document.getElementById('afSlider').value = '1.25';
+          document.getElementById('sfSlider').value = '1.10';
+          document.getElementById('protSlider').value = '1.25';
+          document.querySelector('input[name="freq"][value="3"]').checked = true;
+          setCheck('condHtn', true);
+        } else if (v === 'copd_chf') {
+          document.getElementById('patientName').value = isEn() ? 'Kenichi Sato' : '佐藤 健一';
+          document.querySelector('input[name="sex"][value="male"]').checked = true;
+          document.getElementById('birthDate').value = '1945-09-10';
+          document.getElementById('heightCm').value = '162';
+          document.getElementById('preWeightKg').value = '55';
+          document.getElementById('onsetDate').value = '2026-12-01';
+          document.getElementById('currWeightKg').value = '48';
+          document.getElementById('afSlider').value = '1.15';
+          document.getElementById('sfSlider').value = '1.20';
+          document.getElementById('protSlider').value = '1.20';
+          document.querySelector('input[name="freq"][value="3"]').checked = true;
+          setCheck('condCopd', true);
+          setCheck('condChf', true);
+        } else if (v === 'dm_ckd_wf') {
+          document.getElementById('patientName').value = isEn() ? 'Hanako Suzuki' : '鈴木 花子';
+          document.querySelector('input[name="sex"][value="female"]').checked = true;
+          document.getElementById('birthDate').value = '1948-02-22';
+          document.getElementById('heightCm').value = '153';
+          document.getElementById('preWeightKg').value = '54';
+          document.getElementById('onsetDate').value = '2026-12-10';
+          document.getElementById('currWeightKg').value = '50';
+          document.getElementById('afSlider').value = '1.10';
+          document.getElementById('sfSlider').value = '1.10';
+          document.getElementById('protSlider').value = '0.75';
+          document.querySelector('input[name="freq"][value="3"]').checked = true;
+          setCheck('condDm', true);
+          setCheck('condCkd', true);
+          setCheck('condWarfarin', true);
+          document.getElementById('ckdStageSelect').value = 'G4';
+        }
+        e.target.value = '';
+        updateAll();
+        showToast(isEn() ? 'Sample case loaded' : 'サンプル症例を読み込みました');
+      });
+
+      document.getElementById('btnCopyEhr').addEventListener('click', copyEhrHandler);
+      document.getElementById('btnBottomCopyEhr').addEventListener('click', copyEhrHandler);
+      document.getElementById('btnExportPdf').addEventListener('click', exportPdfHandler);
+
+      // Commercial Template Fill
+      document.getElementById('commercialPresetSelect').addEventListener('change', e => {
+        const tpl = COMMERCIAL_TEMPLATES[e.target.value];
+        if (!tpl) return;
+        document.getElementById('newName').value = tpl.name;
+        document.getElementById('newUnitLabel').value = tpl.unitLabel;
+        document.getElementById('newForm').value = tpl.form;
+        document.getElementById('newKcal').value = tpl.kcal;
+        document.getElementById('newProtein').value = tpl.protein;
+        document.getElementById('newFat').value = tpl.fat;
+        document.getElementById('newCarb').value = tpl.carb;
+        document.getElementById('newFiber').value = tpl.fiber;
+        document.getElementById('newWater').value = tpl.water;
+        document.getElementById('newNa').value = tpl.na;
+        document.getElementById('newK').value = tpl.k;
+        document.getElementById('newP').value = tpl.p;
+        document.getElementById('newVitK').value = tpl.vitK;
+        document.getElementById('newNote').value = tpl.note;
+        e.target.value = '';
+        showToast(isEn() ? 'Reference template loaded into form' : '参考テンプレートをフォームに入力しました');
+      });
+
+      // Add Custom Commercial Product
+      document.getElementById('addProductForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const prod = {
+          id: 'custom_' + Date.now(),
+          name: document.getElementById('newName').value.trim(),
+          category: 'commercial',
+          form: document.getElementById('newForm').value,
+          unitLabel: document.getElementById('newUnitLabel').value.trim(),
+          volumeMl: parseFloat(document.getElementById('newWater').value) || 200,
+          kcal: parseFloat(document.getElementById('newKcal').value),
+          protein: parseFloat(document.getElementById('newProtein').value),
+          fat: parseFloat(document.getElementById('newFat').value),
+          carb: parseFloat(document.getElementById('newCarb').value),
+          fiber: parseFloat(document.getElementById('newFiber').value) || 0,
+          water: parseFloat(document.getElementById('newWater').value),
+          na: parseFloat(document.getElementById('newNa').value),
+          k: parseFloat(document.getElementById('newK').value),
+          p: parseFloat(document.getElementById('newP').value),
+          vitK: parseFloat(document.getElementById('newVitK').value),
+          selenium: true,
+          note: document.getElementById('newNote').value.trim(),
+          enabled: true
+        };
+        customProducts.push(prod);
+        saveCustomProducts();
+        e.target.reset();
+        document.getElementById('newFiber').value = '0';
+        renderMasterTable();
+        updateAll();
+        showToast(isEn() ? `Added "${prod.name}" to lineup` : `「${prod.name}」をラインナップに追加しました`);
+      });
+
+      // Master Table Toggle / Delete
+      document.getElementById('masterTableBody').addEventListener('change', e => {
+        const id = e.target.dataset.toggleId;
+        if (!id) return;
+        if (Object.prototype.hasOwnProperty.call(rxEnabledMap, id)) {
+          rxEnabledMap[id] = e.target.checked;
+        } else {
+          const found = customProducts.find(p => p.id === id);
+          if (found) {
+            found.enabled = e.target.checked;
+            saveCustomProducts();
+          }
+        }
+        updateAll();
+      });
+
+      document.getElementById('masterTableBody').addEventListener('click', e => {
+        const delId = e.target.dataset.deleteId;
+        if (!delId) return;
+        customProducts = customProducts.filter(p => p.id !== delId);
+        saveCustomProducts();
+        renderMasterTable();
+        updateAll();
+        showToast(isEn() ? 'Commercial product removed' : '市販栄養食品を削除しました');
+      });
+
+      // Export / Import JSON
+      document.getElementById('btnExportJson').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(customProducts, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'nst_commercial_products.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast(isEn() ? 'Exported commercial product master JSON' : '市販栄養食品マスターを書き出しました');
+      });
+
+      document.getElementById('inputImportJson').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const arr = JSON.parse(reader.result);
+            if (!Array.isArray(arr)) throw new Error('invalid');
+            customProducts = arr.map((item, idx) => ({
+              ...item,
+              id: item.id || ('custom_' + Date.now() + '_' + idx),
+              category: 'commercial',
+              enabled: item.enabled !== false
+            }));
+            saveCustomProducts();
+            renderMasterTable();
+            updateAll();
+            showToast(isEn() ? `Imported ${customProducts.length} commercial products` : `${customProducts.length}件の市販栄養食品を読み込みました`);
+          } catch (err) {
+            showToast(isEn() ? 'Invalid JSON file format' : 'JSONファイルの形式が正しくありません');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // Initial boot
+      applyStaticTranslations();
+      renderMasterTable();
+      updateAll();
+    })();
+  </script>
+</body>
+</html>
