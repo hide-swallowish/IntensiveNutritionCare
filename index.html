@@ -1629,9 +1629,10 @@
         </div>
       </div>
 
+      <!-- SECTION A: PRESCRIPTION (Rx) FORMULAS -->
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title" data-i18n="masterListTitle">登録済み製剤・市販栄養食品一覧（1単位あたり成分）</h2>
+          <h2 class="card-title"><span class="step-badge" style="background:#0f5e70;">Rx</span> <span data-i18n="rxMasterTitle">処方箋医薬品（医療用経腸栄養剤）</span> (<span id="rxCountBadge">7</span>)</h2>
           <span style="font-size:12px; color:var(--text-muted);" data-i18n="masterListHint">チェックONの製品が処方提案の候補になります</span>
         </div>
         <div class="card-body" style="padding:0;">
@@ -1655,7 +1656,40 @@
                   <th data-i18n="thAction">操作</th>
                 </tr>
               </thead>
-              <tbody id="masterTableBody"></tbody>
+              <tbody id="rxMasterTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION B: FOOD NUTRITION FORMULAS (SEPARATE FROM Rx) -->
+      <div class="card" style="border-top: 3px solid #7e22ce;">
+        <div class="card-header" style="background:#faf5ff;">
+          <h2 class="card-title" style="color:#581c87;"><span class="step-badge" style="background:#7e22ce;">Food</span> <span data-i18n="foodMasterTitle">食品栄養剤（濃厚流動食・補助食品・市販品）</span> (<span id="foodCountBadge">15</span>)</h2>
+          <span style="font-size:12px; color:var(--text-muted);" data-i18n="masterListHint">チェックONの製品が処方提案の候補になります</span>
+        </div>
+        <div class="card-body" style="padding:0;">
+          <div class="table-wrap">
+            <table class="master-table">
+              <thead>
+                <tr>
+                  <th data-i18n="thUse">使用</th>
+                  <th data-i18n="thName">製品名</th>
+                  <th data-i18n="thCat">区分 / 規格</th>
+                  <th data-i18n="thKcal">熱量<br>(kcal)</th>
+                  <th data-i18n="thProt">蛋白<br>(g)</th>
+                  <th data-i18n="thFat">脂質<br>(g)</th>
+                  <th data-i18n="thCarb">糖質<br>(g)</th>
+                  <th data-i18n="thRq">推定<br>RQ</th>
+                  <th data-i18n="thWater">水分<br>(mL)</th>
+                  <th>Na<br>(mg)</th>
+                  <th>K<br>(mg)</th>
+                  <th>P<br>(mg)</th>
+                  <th>VitK<br>(μg)</th>
+                  <th data-i18n="thAction">操作</th>
+                </tr>
+              </thead>
+              <tbody id="foodMasterTableBody"></tbody>
             </table>
           </div>
         </div>
@@ -1666,7 +1700,7 @@
     <footer class="ref-footer">
       <h4 data-i18n="refTitle">成分データ出典・臨床利用上の注意</h4>
       <p style="margin:0 0 6px;" data-i18n="refNote">
-        本アプリは医療従事者の栄養管理検討を支援するツールです。最終的な処方決定は患者さんの血液検査値（電解質・腎機能・血糖・PT-INR等）、消化管機能、水分出納、アレルギー歴（牛乳・大豆等）を確認の上、主治医・管理栄養士・薬剤師の判断で行ってください。標準搭載7製剤の成分値は各添付文書に基づいています。
+        本アプリは医療従事者の栄養管理検討を支援するツールです。最終的な処方決定は患者さんの血液検査値（電解質・腎機能・血糖・PT-INR等）、消化管機能、水分出納、アレルギー歴（牛乳・大豆等）を確認の上、主治医・管理栄養士・薬剤師の判断で行ってください。標準搭載の医薬品7製剤は添付文書、食品栄養剤15製品は各メーカー公式成分表に基づいています。
       </p>
       <ul>
         <li>エンシュア・リキッド (Ensure Liquid)：<a href="https://www.kegg.jp/medicus-bin/japic_med_product?id=00002007">KEGG MEDICUS 医療用医薬品情報</a> / <a href="https://dam.abbott.com/ja-jp/our-products/ani/ens.pdf">アボットジャパン添付文書</a></li>
@@ -1676,6 +1710,9 @@
         <li>エネーボ配合経腸用液 (Enevo)：<a href="https://www.kegg.jp/medicus-bin/japic_med_product?id=00062732">KEGG MEDICUS 医療用医薬品情報</a> / <a href="https://www.kegg.jp/medicus-bin/japic_med?japic_code=00062732">水分・ワルファリン相互作用情報</a></li>
         <li>イノラス配合経腸用液 (Enoras)：<a href="https://www.kegg.jp/medicus-bin/japic_med_product?id=00068009">KEGG MEDICUS 医療用医薬品情報</a> / <a href="https://www.kegg.jp/medicus-bin/japic_med?japic_code=00068009">ビタミンK2（メナテトレノン）記載</a></li>
         <li>イノソリッド配合経腸用半固形剤 (Enosolid)：<a href="https://www.kegg.jp/medicus-bin/japic_med_product?id=00071558">KEGG MEDICUS 医療用医薬品情報</a> / <a href="https://www.kegg.jp/medicus-bin/japic_med?japic_code=00071558">フィトナジオン記載</a></li>
+        <li>森永乳業クリニコ 食品栄養剤：<a href="https://www.clinico.co.jp/products/liquid-food/ma-l6.html">MA-ラクフィア0.6</a> / <a href="https://www.clinico.co.jp/products/liquid-food/cz-hi.html">CZ-Hi</a> / <a href="https://www.clinico.co.jp/products/liquid-food/ma-r2.html">MA-R2.0</a> / <a href="https://www.clinico.co.jp/products/clinical-state/hepas.html">ヘパス</a> / <a href="https://www.clinico.co.jp/products/assistance/drink/manzokukajitsu.html">おなかうきうき満足果実</a> / <a href="https://www.clinico.co.jp/products/viscosity-control/thick/ecoflow2.html">エコフローⅡ</a> / <a href="https://www.clinico.co.jp/products/clinical-state/dims.html">ディムス</a> / <a href="https://www.clinico.co.jp/products/digestive-liquid/nexusst.html">ネクサスST</a></li>
+        <li>ネスレ日本 食品栄養剤：<a href="https://eiyoucvs.com/smartphone/switch_pc.html?loc=detail&amp;param=000000000978">アイソカル プラスEX</a> / <a href="https://www.nestlehealthscience.jp/sites/default/files/2019-12/A0031-04_peptamen-intense.pdf">ペプタメン インテンス</a> / <a href="https://healthscienceshop.nestle.jp/blogs/isocal/isocal-100-index">アイソカル 100</a></li>
+        <li>明治・フードケア 食品栄養剤：<a href="https://www.meiji.co.jp/meiji-nutrition-info/products/mhn/renalen/">明治リーナレンLP/MP</a> / <a href="https://www.meiji.co.jp/meiji-nutrition-info/products/carefood/meibalance_mini/">明治メイバランスMini</a> / <a href="https://www.food-care.co.jp/product/energy/epu/">エプリッチパウチゼリー</a></li>
       </ul>
     </footer>
 
@@ -1836,6 +1873,8 @@
           fNote: '特徴・メモ',
           btnAddLineup: 'ラインナップに追加',
           masterListTitle: '登録済み製剤・市販栄養食品一覧（1単位あたり成分）',
+          rxMasterTitle: '処方箋医薬品（医療用経腸栄養剤）',
+          foodMasterTitle: '食品栄養剤（濃厚流動食・補助食品・市販品）',
           masterListHint: 'チェックONの製品が処方提案の候補になります',
           thUse: '使用',
           thName: '製品名',
@@ -1969,6 +2008,8 @@
           fNote: 'Notes / Features',
           btnAddLineup: 'Add to Lineup',
           masterListTitle: 'Registered Formulas & Commercial Products (per 1 unit)',
+          rxMasterTitle: 'Prescription Drugs (Rx Enteral Formulas)',
+          foodMasterTitle: 'Food Nutrition Formulas (Commercial Oral/Enteral Foods)',
           masterListHint: 'Checked products are included as optimization candidates',
           thUse: 'Use',
           thName: 'Product Name',
@@ -2160,6 +2201,385 @@
         }
       ];
 
+      // Standard 15 Food Nutrition Formulas (separate from Prescription Rx Drugs)
+      const DEFAULT_FOOD_PRODUCTS = [
+        {
+          id: 'ma_lacfia_06',
+          name: 'MA-ラクフィア0.6バッグ',
+          nameEn: 'MA-Lacfia 0.6 Bag',
+          category: 'commercial',
+          builtinFood: true,
+          form: 'liquid',
+          unitLabel: '1袋(500mL)',
+          unitLabelEn: '1 bag (500mL)',
+          volumeMl: 500,
+          kcal: 300,
+          protein: 12.0,
+          fat: 9.0,
+          carb: 42.0,
+          fiber: 3.0,
+          water: 454,
+          na: 591,
+          k: 360,
+          p: 180,
+          vitK: 21.0,
+          selenium: true,
+          note: '森永クリニコ・0.6kcal/mL低濃度(水分454mL)・3種食物繊維＋シールド乳酸菌',
+          noteEn: 'Clinico, 0.6kcal/mL low-density (454mL water), 3 fibers + probiotics',
+          enabled: true
+        },
+        {
+          id: 'cz_hi',
+          name: 'CZ-Hi',
+          nameEn: 'CZ-Hi',
+          category: 'commercial',
+          builtinFood: true,
+          form: 'liquid',
+          unitLabel: '1パック(200mL)',
+          unitLabelEn: '1 pack (200mL)',
+          volumeMl: 200,
+          kcal: 200,
+          protein: 10.0,
+          fat: 4.4,
+          carb: 29.4,
+          fiber: 4.8,
+          water: 168,
+          na: 180,
+          k: 300,
+          p: 150,
+          vitK: 16.0,
+          selenium: true,
+          note: '森永クリニコ・1.0kcal/mL総合栄養食品・高蛋白(20%)・低脂質(20%)・食物繊維4.8g',
+          noteEn: 'Clinico, 1.0kcal/mL balanced formula, high protein (20%), low fat (20%), fiber 4.8g',
+          enabled: true
+        },
+        {
+          id: 'ma_r20',
+          name: 'MA-R2.0',
+          nameEn: 'MA-R2.0',
+          category: 'commercial',
+          builtinFood: true,
+          form: 'liquid',
+          unitLabel: '1パック(200mL)',
+          unitLabelEn: '1 pack (200mL)',
+          volumeMl: 200,
+          kcal: 400,
+          protein: 14.6,
+          fat: 11.2,
+          carb: 59.2,
+          fiber: 4.0,
+          water: 139,
+          na: 300,
+          k: 320,
+          p: 200,
+          vitK: 26.0,
+          selenium: true,
+          note: '森永クリニコ・2.0kcal/mL超高濃度(水分制限に有利)・脂質比25%・微量元素配慮',
+          noteEn: 'Clinico, 2.0kcal/mL ultra-high density (fluid restriction), 25% fat',
+          enabled: true
+        },
+        {
+          id: 'hepas',
+          name: 'ヘパス',
+          nameEn: 'Hepas',
+          category: 'commercial',
+          builtinFood: true,
+          form: 'liquid',
+          unitLabel: '1パック(125mL)',
+          unitLabelEn: '1 pack (125mL)',
+          volumeMl: 125,
+          kcal: 200,
+          protein: 6.5,
+          fat: 6.7,
+          carb: 26.6,
+          fiber: 5.0,
+          water: 94,
+          na: 138,
+          k: 53,
+          p: 65,
+          vitK: 30.0,
+          selenium: false,
+          note: '森永クリニコ・1.6kcal/mL・BCAA 3,500mg・亜鉛7.5mg・低K(53mg)/低P(65mg)',
+          noteEn: 'Clinico, 1.6kcal/mL, BCAA 3,500mg, Zn 7.5mg, low K (53mg) & P (65mg)',
+          enabled: true
+        },
+        {
+          id: 'onaka_ukiuki',
+          name: 'おなかうきうき満足果実',
+          nameEn: 'Sunkist Onaka Ukiuki Manzoku Kajitsu',
+          category: 'commercial',
+          builtinFood: true,
+          form: 'liquid',
+          unitLabel: '1本(125mL)',
+          unitLabelEn: '1 pack (125mL)',
+          volumeMl: 125,
+          kcal: 75,
+          protein: 0.1,
+          fat: 0.0,
+          carb: 17.0,
+          fiber: 5.0,
+          water: 105,
+          na: 35,
+          k: 34,
+          p: 12,
+          vitK: 0.0,
+          selenium: false,
+          note: '森永クリニコ・機能性表示食品(グアーガム分解物4g)・鉄5mg/亜鉛11mg/VitC 500mg・VitK 0',
+          noteEn: 'Clinico, 75kcal fruit drink, PHGG fiber 5g, Fe 5mg, Zn 11mg, Vit C 500mg, Vit K 0',
+          enabled: true
+        },
+        {
+          id: 'ecoflow_300',
+          name: 'エコフローⅡ (300kcal)',
+          nameEn: 'Ecoflow II (300kcal)',
+          category: 'commercial',
+          builtinFood: true,
+          form: 'semi_solid',
+          unitLabel: '1袋(400g)',
+          unitLabelEn: '1 bag (400g)',
+          volumeMl: 400,
+          kcal: 300,
+          protein: 12.0,
+          fat: 8.4,
+          carb: 43.5,
+          fiber: 6.0,
+          water: 327,
+          na: 540,
+          k: 450,
+          p: 225,
+          vitK: 27.0,
+          selenium: true,
+          note: '森永クリニコ・とろみ状流動食(粘度約1,800mPa・s)・食物繊維6g・水分/Na配慮',
+          noteEn: 'Clinico, thickened formula (~1,800 mPa·s), fiber 6g, bolus/gravity flow',
+          enabled: true
+        },
+        {
+          id: 'dims',
+          name: 'ディムス (DIMS)',
+          nameEn: 'DIMS',
+          category: 'commercial',
+          builtinFood: true,
+          form: 'liquid',
+          unitLabel: '1パック(200mL)',
+          unitLabelEn: '1 pack (200mL)',
+          volumeMl: 200,
+          kcal: 200,
+          protein: 8.0,
+          fat: 5.6,
+          carb: 28.0,
+          fiber: 5.8,
+          water: 168,
+          na: 170,
+          k: 150,
+          p: 140,
+          vitK: 16.0,
+          selenium: true,
+          note: '森永クリニコ・1.0kcal/mL・糖尿病食事療法配慮・高食物繊維(5.8g)・EPA/DHA配合',
+          noteEn: 'Clinico, 1.0kcal/mL, diabetes-oriented balance, high fiber (5.8g), EPA/DHA',
+          enabled: true
+        },
+        {
+          id: 'nexus_st',
+          name: 'ネクサスST',
+          nameEn: 'Nexus ST',
+          category: 'commercial',
+          builtinFood: true,
+          form: 'liquid',
+          unitLabel: '1パック(200mL)',
+          unitLabelEn: '1 pack (200mL)',
+          volumeMl: 200,
+          kcal: 300,
+          protein: 12.0,
+          fat: 8.4,
+          carb: 44.1,
+          fiber: 0.0,
+          water: 156,
+          na: 360,
+          k: 399,
+          p: 234,
+          vitK: 23.0,
+          selenium: true,
+          note: '森永クリニコ・1.5kcal/mL消化態流動食(カゼイン/ホエイペプチド)・MCT/EPA/DHA配合',
+          noteEn: 'Clinico, 1.5kcal/mL peptide-based formula, MCT/EPA/DHA, easy absorption',
+          enabled: true
+        },
+        {
+          id: 'isocal_plus_ex',
+          name: 'アイソカル プラスEX',
+          nameEn: 'Isocal Plus EX',
+          category: 'commercial',
+          builtinFood: true,
+          form: 'liquid',
+          unitLabel: '1パック(200mL)',
+          unitLabelEn: '1 pack (200mL)',
+          volumeMl: 200,
+          kcal: 300,
+          protein: 15.0,
+          fat: 13.8,
+          carb: 28.2,
+          fiber: 1.5,
+          water: 153,
+          na: 210,
+          k: 360,
+          p: 228,
+          vitK: 18.0,
+          selenium: true,
+          note: 'ネスレ・1.5kcal/mL・高蛋白(20%)・高脂質(41%, MCT40%)・アルギニン1.9g配合・RQ低め',
+          noteEn: 'Nestle, 1.5kcal/mL, high protein (20%) & fat (41%, MCT 40%), Arg 1.9g, lower RQ',
+          enabled: true
+        },
+        {
+          id: 'peptamen_intense',
+          name: 'ペプタメン インテンス',
+          nameEn: 'Peptamen Intense',
+          category: 'commercial',
+          builtinFood: true,
+          form: 'liquid',
+          unitLabel: '1パック(200mL)',
+          unitLabelEn: '1 pack (200mL)',
+          volumeMl: 200,
+          kcal: 200,
+          protein: 18.4,
+          fat: 7.4,
+          carb: 15.0,
+          fiber: 0.0,
+          water: 170,
+          na: 240,
+          k: 360,
+          p: 100,
+          vitK: 24.0,
+          selenium: true,
+          note: 'ネスレ・1.0kcal/mL消化態(ホエイペプチド)・超高蛋白(37%)・低糖質(30%)・急性期/糖尿病に有用',
+          noteEn: 'Nestle, 1.0kcal/mL whey peptide, ultra-high protein (37%), low carb (30%)',
+          enabled: true
+        },
+        {
+          id: 'renalen_lp',
+          name: '明治リーナレンLP',
+          nameEn: 'Meiji Renalen LP',
+          category: 'commercial',
+          builtinFood: true,
+          form: 'liquid',
+          unitLabel: '1本(125mL)',
+          unitLabelEn: '1 pack (125mL)',
+          volumeMl: 125,
+          kcal: 200,
+          protein: 2.0,
+          fat: 5.6,
+          carb: 34.6,
+          fiber: 2.0,
+          water: 94.8,
+          na: 60,
+          k: 60,
+          p: 40,
+          vitK: 4.2,
+          selenium: true,
+          note: '明治・1.6kcal/mL腎臓病用(低蛋白1.0g/100kcal)・低K(60mg)/低P(40mg)/低Na/低VitK',
+          noteEn: 'Meiji, 1.6kcal/mL renal low-protein (2g), very low K/P/Na/Vit K',
+          enabled: true
+        },
+        {
+          id: 'renalen_mp',
+          name: '明治リーナレンMP',
+          nameEn: 'Meiji Renalen MP',
+          category: 'commercial',
+          builtinFood: true,
+          form: 'liquid',
+          unitLabel: '1本(125mL)',
+          unitLabelEn: '1 pack (125mL)',
+          volumeMl: 125,
+          kcal: 200,
+          protein: 7.0,
+          fat: 5.6,
+          carb: 29.6,
+          fiber: 2.0,
+          water: 94.4,
+          na: 120,
+          k: 60,
+          p: 70,
+          vitK: 2.8,
+          selenium: true,
+          note: '明治・1.6kcal/mL腎臓病用(中蛋白3.5g/100kcal)・低K(60mg)/低P(70mg)/低VitK(2.8μg)',
+          noteEn: 'Meiji, 1.6kcal/mL renal mid-protein (7g), low K/P/Na & very low Vit K',
+          enabled: true
+        },
+        {
+          id: 'isocal_100',
+          name: 'アイソカル 100',
+          nameEn: 'Isocal 100',
+          category: 'commercial',
+          builtinFood: true,
+          form: 'liquid',
+          unitLabel: '1本(100mL)',
+          unitLabelEn: '1 pack (100mL)',
+          volumeMl: 100,
+          kcal: 200,
+          protein: 8.0,
+          fat: 8.0,
+          carb: 25.0,
+          fiber: 0.5,
+          water: 70,
+          na: 175,
+          k: 170,
+          p: 120,
+          vitK: 20.0,
+          selenium: true,
+          note: 'ネスレ・2.0kcal/mL超小容量100mL飲みきり・脂質比36%・水分制限/経口補助に最適',
+          noteEn: 'Nestle, 2.0kcal/mL compact 100mL, 36% fat, ideal for fluid restriction/ONS',
+          enabled: true
+        },
+        {
+          id: 'eprich_pouch_jelly',
+          name: 'エプリッチパウチゼリー',
+          nameEn: 'Eprich Pouch Jelly',
+          category: 'commercial',
+          builtinFood: true,
+          form: 'semi_solid',
+          unitLabel: '1袋(120g)',
+          unitLabelEn: '1 pouch (120g)',
+          volumeMl: 120,
+          kcal: 200,
+          protein: 7.1,
+          fat: 5.5,
+          carb: 30.2,
+          fiber: 0.6,
+          water: 76.6,
+          na: 3,
+          k: 4,
+          p: 19,
+          vitK: 2.0,
+          selenium: false,
+          note: 'フードケア・スパウト付ゼリー(120g/200kcal)・超低Na(3mg)/低K(4mg)/低P(19mg)/低VitK',
+          noteEn: 'FoodCare, spout pouch jelly (120g/200kcal), ultra-low Na/K/P/Vit K',
+          enabled: true
+        },
+        {
+          id: 'meibalance_mini',
+          name: '明治メイバランスMini',
+          nameEn: 'Meiji MeiBalance Mini',
+          category: 'commercial',
+          builtinFood: true,
+          form: 'liquid',
+          unitLabel: '1本(125mL)',
+          unitLabelEn: '1 pack (125mL)',
+          volumeMl: 125,
+          kcal: 200,
+          protein: 7.5,
+          fat: 5.6,
+          carb: 29.3,
+          fiber: 2.5,
+          water: 93.9,
+          na: 110,
+          k: 120,
+          p: 140,
+          vitK: 18.8,
+          selenium: true,
+          note: '明治・1.6kcal/mL総合栄養食品・飲みやすい小容量125mL・食物繊維2.5g・亜鉛2mg',
+          noteEn: 'Meiji, 1.6kcal/mL balanced ONS (125mL), fiber 2.5g, Zn 2mg',
+          enabled: true
+        }
+      ];
+
       const COMMERCIAL_TEMPLATES = {
         meibalance: {
           name: 'メイバランスMiniカップ（参考値）',
@@ -2207,6 +2627,8 @@
       let customProducts = loadCustomProducts();
       let rxEnabledMap = {};
       DEFAULT_RX_PRODUCTS.forEach(p => { rxEnabledMap[p.id] = true; });
+      let foodEnabledMap = {};
+      DEFAULT_FOOD_PRODUCTS.forEach(p => { foodEnabledMap[p.id] = true; });
 
       let recoveryAddKcal = 300;
       let proposalMode = 'maint';
@@ -2252,7 +2674,8 @@
 
       function getAllProducts() {
         const rx = DEFAULT_RX_PRODUCTS.map(p => ({ ...p, enabled: rxEnabledMap[p.id] !== false }));
-        return [...rx, ...customProducts];
+        const builtinFood = DEFAULT_FOOD_PRODUCTS.map(p => ({ ...p, enabled: foodEnabledMap[p.id] !== false }));
+        return [...rx, ...builtinFood, ...customProducts];
       }
 
       function showToast(msg) {
@@ -3071,45 +3494,60 @@
 
       function renderMasterTable() {
         const all = getAllProducts();
+        const rxList = all.filter(p => p.category === 'rx');
+        const foodList = all.filter(p => p.category === 'commercial');
+
         document.getElementById('masterCountBadge').textContent = all.length;
-        const tbody = document.getElementById('masterTableBody');
-        tbody.innerHTML = '';
+        const rxBadge = document.getElementById('rxCountBadge');
+        if (rxBadge) rxBadge.textContent = rxList.length;
+        const foodBadge = document.getElementById('foodCountBadge');
+        if (foodBadge) foodBadge.textContent = foodList.length;
 
-        all.forEach(p => {
-          const tr = document.createElement('tr');
-          const rq = calcProductRQ(p);
-          const typeBadge = p.category === 'rx'
-            ? `<span class="type-badge type-rx">${isEn() ? 'Rx' : '医療用'}</span>`
-            : `<span class="type-badge type-food">${isEn() ? 'Commercial' : '市販食品'}</span>`;
-          const formBadge = p.form === 'semi_solid'
-            ? ` <span class="type-badge type-semi">${isEn() ? 'Semi-solid' : '半固形'}</span>`
-            : '';
+        const renderRows = (tbodyId, list) => {
+          const tbody = document.getElementById(tbodyId);
+          if (!tbody) return;
+          tbody.innerHTML = '';
 
-          tr.innerHTML = `
-            <td><input type="checkbox" data-toggle-id="${p.id}" ${p.enabled ? 'checked' : ''} style="width:16px;height:16px;accent-color:var(--primary);cursor:pointer;" /></td>
-            <td>
-              <div style="font-weight:700;">${prodName(p)}</div>
-              <div style="font-size:11px;color:var(--text-muted);white-space:normal;max-width:260px;">${prodNote(p)}</div>
-            </td>
-            <td>${typeBadge}${formBadge}<div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${prodUnit(p)}</div></td>
-            <td class="num" style="font-weight:700;">${p.kcal}</td>
-            <td class="num">${p.protein}</td>
-            <td class="num">${p.fat}</td>
-            <td class="num">${p.carb}</td>
-            <td class="num">${rq.toFixed(2)}</td>
-            <td class="num">${p.water}</td>
-            <td class="num">${p.na}</td>
-            <td class="num">${p.k}</td>
-            <td class="num">${p.p}</td>
-            <td class="num">${p.vitK}</td>
-            <td>
-              ${p.category === 'commercial'
-                ? `<button type="button" class="btn btn-danger-outline btn-sm" data-delete-id="${p.id}">${isEn() ? 'Delete' : '削除'}</button>`
-                : `<span style="font-size:11px;color:var(--text-muted);">${isEn() ? 'Standard' : '標準'}</span>`}
-            </td>
-          `;
-          tbody.appendChild(tr);
-        });
+          list.forEach(p => {
+            const tr = document.createElement('tr');
+            const rq = calcProductRQ(p);
+            const typeBadge = p.category === 'rx'
+              ? `<span class="type-badge type-rx">${isEn() ? 'Rx' : '医薬品'}</span>`
+              : `<span class="type-badge type-food">${isEn() ? 'Food' : '食品栄養剤'}</span>`;
+            const formBadge = p.form === 'semi_solid'
+              ? ` <span class="type-badge type-semi">${isEn() ? 'Semi-solid' : '半固形/とろみ'}</span>`
+              : '';
+            const isCustom = p.category === 'commercial' && !p.builtinFood;
+
+            tr.innerHTML = `
+              <td><input type="checkbox" data-toggle-id="${p.id}" ${p.enabled ? 'checked' : ''} style="width:16px;height:16px;accent-color:var(--primary);cursor:pointer;" /></td>
+              <td>
+                <div style="font-weight:700;">${prodName(p)}</div>
+                <div style="font-size:11px;color:var(--text-muted);white-space:normal;max-width:260px;">${prodNote(p)}</div>
+              </td>
+              <td>${typeBadge}${formBadge}<div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${prodUnit(p)}</div></td>
+              <td class="num" style="font-weight:700;">${p.kcal}</td>
+              <td class="num">${p.protein}</td>
+              <td class="num">${p.fat}</td>
+              <td class="num">${p.carb}</td>
+              <td class="num">${rq.toFixed(2)}</td>
+              <td class="num">${p.water}</td>
+              <td class="num">${p.na}</td>
+              <td class="num">${p.k}</td>
+              <td class="num">${p.p}</td>
+              <td class="num">${p.vitK}</td>
+              <td>
+                ${isCustom
+                  ? `<button type="button" class="btn btn-danger-outline btn-sm" data-delete-id="${p.id}">${isEn() ? 'Delete' : '削除'}</button>`
+                  : `<span style="font-size:11px;color:var(--text-muted);">${isEn() ? 'Standard' : '標準'}</span>`}
+              </td>
+            `;
+            tbody.appendChild(tr);
+          });
+        };
+
+        renderRows('rxMasterTableBody', rxList);
+        renderRows('foodMasterTableBody', foodList);
       }
 
       function updateAll() {
@@ -3423,12 +3861,14 @@
         showToast(isEn() ? `Added "${prod.name}" to lineup` : `「${prod.name}」をラインナップに追加しました`);
       });
 
-      // Master Table Toggle / Delete
-      document.getElementById('masterTableBody').addEventListener('change', e => {
+      // Master Table Toggle / Delete (both Rx and Food tables)
+      document.getElementById('panelMaster').addEventListener('change', e => {
         const id = e.target.dataset.toggleId;
         if (!id) return;
         if (Object.prototype.hasOwnProperty.call(rxEnabledMap, id)) {
           rxEnabledMap[id] = e.target.checked;
+        } else if (Object.prototype.hasOwnProperty.call(foodEnabledMap, id)) {
+          foodEnabledMap[id] = e.target.checked;
         } else {
           const found = customProducts.find(p => p.id === id);
           if (found) {
@@ -3439,7 +3879,7 @@
         updateAll();
       });
 
-      document.getElementById('masterTableBody').addEventListener('click', e => {
+      document.getElementById('panelMaster').addEventListener('click', e => {
         const delId = e.target.dataset.deleteId;
         if (!delId) return;
         customProducts = customProducts.filter(p => p.id !== delId);
