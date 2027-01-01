@@ -1459,6 +1459,34 @@
                     <span class="cond-desc" data-i18n="condWarfarinDesc">ビタミンK制限・一定化</span>
                   </div>
                 </label>
+                <label class="cond-item">
+                  <input type="checkbox" id="condGastrectomy" value="gastrectomy" />
+                  <div>
+                    <span class="cond-label" data-i18n="condGastrectomy">胃切除後</span>
+                    <span class="cond-desc" data-i18n="condGastrectomyDesc">単回耐用量低減・ダンピング配慮</span>
+                  </div>
+                </label>
+                <label class="cond-item">
+                  <input type="checkbox" id="condSbs" value="sbs" />
+                  <div>
+                    <span class="cond-label" data-i18n="condSbs">短腸症候群</span>
+                    <span class="cond-desc" data-i18n="condSbsDesc">吸収障害・下痢誘発配慮(消化態/MCT)</span>
+                  </div>
+                </label>
+                <label class="cond-item">
+                  <input type="checkbox" id="condIbdHbp" value="ibd_hbp" />
+                  <div>
+                    <span class="cond-label" data-i18n="condIbdHbp">炎症性腸疾患・肝胆膵疾患</span>
+                    <span class="cond-desc" data-i18n="condIbdHbpDesc">脂質制限・低脂肪/MCT・消化態配慮</span>
+                  </div>
+                </label>
+                <label class="cond-item">
+                  <input type="checkbox" id="condDyslipidemia" value="dyslipidemia" />
+                  <div>
+                    <span class="cond-label" data-i18n="condDyslipidemia">脂質異常症</span>
+                    <span class="cond-desc" data-i18n="condDyslipidemiaDesc">脂質制限(20%目安)・食物繊維/ω3配慮</span>
+                  </div>
+                </label>
               </div>
 
               <div id="ckdStageBox" class="ckd-stage-box">
@@ -1832,6 +1860,14 @@
           condChfDesc: 'Na制限＋水分制限',
           condWarfarin: 'ワーファリン内服中',
           condWarfarinDesc: 'ビタミンK制限・一定化',
+          condGastrectomy: '胃切除後',
+          condGastrectomyDesc: '単回耐用量低減・ダンピング配慮',
+          condSbs: '短腸症候群',
+          condSbsDesc: '吸収障害・下痢誘発配慮(消化態/MCT)',
+          condIbdHbp: '炎症性腸疾患・肝胆膵疾患',
+          condIbdHbpDesc: '脂質制限・低脂肪/MCT・消化態配慮',
+          condDyslipidemia: '脂質異常症',
+          condDyslipidemiaDesc: '脂質制限(20%目安)・食物繊維/ω3配慮',
           lblCkdStage: '慢性腎機能障害（CKD）ステージを選択',
           ckdG3a: 'G3a（K≤2000mg / P≤900mg / 蛋白0.8-1.0g/kg）',
           ckdG3b: 'G3b（K≤2000mg / P≤800mg / 蛋白0.6-0.8g/kg）',
@@ -1967,6 +2003,14 @@
           condChfDesc: 'Na + fluid restriction',
           condWarfarin: 'On Warfarin Therapy',
           condWarfarinDesc: 'Vitamin K limit & stability',
+          condGastrectomy: 'Post-Gastrectomy',
+          condGastrectomyDesc: 'Reduced single-dose vol & dumping risk',
+          condSbs: 'Short Bowel Syndrome',
+          condSbsDesc: 'Malabsorption & diarrhea (Peptide/MCT)',
+          condIbdHbp: 'IBD / Hepatobiliary-Pancreatic',
+          condIbdHbpDesc: 'Fat restriction, low-fat/MCT & peptide',
+          condDyslipidemia: 'Dyslipidemia',
+          condDyslipidemiaDesc: 'Fat restriction (≤20% target), fiber & ω-3',
           lblCkdStage: 'Select CKD Stage',
           ckdG3a: 'G3a (K ≤2000mg / P ≤900mg / Prot 0.8-1.0 g/kg)',
           ckdG3b: 'G3b (K ≤2000mg / P ≤800mg / Prot 0.6-0.8 g/kg)',
@@ -2730,6 +2774,16 @@
         return isEn() ? 'Not selected (Required)' : '未選択（必須）';
       }
 
+      function getProductTraits(pr) {
+        const id = pr.id || '';
+        const txt = `${pr.name || ''} ${pr.note || ''}`;
+        const isPeptide = id === 'nexus_st' || id === 'peptamen_intense' || /ペプチド|消化態|peptide/i.test(txt);
+        const isMct = ['racol_nf', 'racol_nf_semi', 'enoras', 'enosolid', 'nexus_st', 'isocal_plus_ex', 'peptamen_intense', 'renalen_lp', 'renalen_mp', 'isocal_100'].includes(id) || /MCT|中鎖/i.test(txt);
+        const density = pr.kcal / Math.max(pr.volumeMl || pr.water || 100, 1);
+        const isHighOsm = ['ensure_h', 'enoras', 'ma_r20', 'isocal_100'].includes(id) || (pr.form !== 'semi_solid' && density >= 1.55);
+        return { isPeptide, isMct, isHighOsm };
+      }
+
       function readInputs() {
         const name = document.getElementById('patientName').value.trim() || (isEn() ? '(Unnamed)' : '（未入力）');
         const sex = document.querySelector('input[name="sex"]:checked').value;
@@ -2752,7 +2806,11 @@
           ckd: document.getElementById('condCkd').checked,
           htn: document.getElementById('condHtn').checked,
           chf: document.getElementById('condChf').checked,
-          warfarin: document.getElementById('condWarfarin').checked
+          warfarin: document.getElementById('condWarfarin').checked,
+          gastrectomy: document.getElementById('condGastrectomy').checked,
+          sbs: document.getElementById('condSbs').checked,
+          ibd_hbp: document.getElementById('condIbdHbp').checked,
+          dyslipidemia: document.getElementById('condDyslipidemia').checked
         };
         const ckdStage = document.getElementById('ckdStageSelect').value;
 
@@ -2780,6 +2838,8 @@
         const teeMaint = Math.max(600, bee * inp.af * inp.sf);
         const teeRecov = teeMaint + recoveryAddKcal;
 
+        const needLowFat = inp.conditions.ibd_hbp || inp.conditions.dyslipidemia;
+
         const buildMacroPlan = (totalKcal, weightForKg) => {
           const protG = inp.protPerKg * weightForKg;
           let protPct = (protG * 4 / totalKcal) * 100;
@@ -2789,7 +2849,15 @@
           let fatPct = 25;
           let carbPct = remPct - fatPct;
 
-          if (inp.conditions.copd) {
+          if (needLowFat && inp.conditions.copd) {
+            // Competing lipid targets: moderate compromise + MCT focus
+            fatPct = Math.min(30, remPct * 0.35);
+            carbPct = remPct - fatPct;
+          } else if (needLowFat) {
+            // Fat restriction for IBD/HBP or Dyslipidemia
+            fatPct = Math.min(20, Math.max(15, remPct * 0.22));
+            carbPct = remPct - fatPct;
+          } else if (inp.conditions.copd) {
             fatPct = Math.min(50, Math.max(42, remPct * 0.56));
             carbPct = remPct - fatPct;
           } else if (inp.conditions.dm) {
@@ -2826,6 +2894,7 @@
           maxWater: null,
           limitVitK: false,
           targetRQ: null,
+          maxFatPct: null,
           alerts: []
         };
 
@@ -2849,6 +2918,43 @@
         }
         if (inp.conditions.copd) limits.targetRQ = 0.72;
         if (inp.conditions.warfarin) limits.limitVitK = true;
+
+        if (inp.conditions.gastrectomy) {
+          if (inp.freq !== 'continuous' && parseInt(inp.freq, 10) <= 3) {
+            limits.alerts.push(isEn()
+              ? `Post-gastrectomy (${inp.freq}x/day selected): reduced single-dose capacity and dumping syndrome risk. Consider 4–5 small divided feedings/day, slow/continuous infusion, or thickened/semi-solid formulas.`
+              : `胃切除後（現在 ${inp.freq}回/日）：単回あたり耐用量低下・ダンピング症候群のリスクがあります。少量頻回（4〜5回/日）または緩徐・持続投与、あるいは半固形/とろみ剤の検討を推奨します。`
+            );
+          }
+        }
+        if (inp.conditions.sbs) {
+          limits.alerts.push(isEn()
+            ? 'Short Bowel Syndrome: high risk of malabsorption and osmotic diarrhea. Prioritizing peptide-based (digestive) / MCT formulas and avoiding high-osmolarity rapid bolus administration.'
+            : '短腸症候群：吸収障害・浸透圧性下痢のリスクが高いため、消化態（ペプチド）製剤・MCT配合・低浸透圧製剤を優先し、緩徐または持続投与を推奨します。'
+          );
+        }
+        if (needLowFat) {
+          limits.maxFatPct = inp.conditions.copd ? 30 : 22;
+          if (inp.conditions.copd) {
+            limits.alerts.push(isEn()
+              ? 'Both Chronic Respiratory Failure (high fat) and a fat-restriction condition (IBD/HBP or Dyslipidemia) are selected: targeting moderate fat (~28–30%) with MCT/ω-3 preference.'
+              : '慢性呼吸不全（高脂質）と脂質制限病態（炎症性腸疾患・肝胆膵疾患／脂質異常症）が同時選択されています。MCT・n-3系脂肪酸を中心に中等度脂質（約28〜30%）へ折衷調整しています。'
+            );
+          } else {
+            if (inp.conditions.ibd_hbp) {
+              limits.alerts.push(isEn()
+                ? 'IBD / Hepatobiliary-Pancreatic disease: applying fat restriction (target ≤20% energy) and prioritizing low-fat, MCT, or peptide-based formulas.'
+                : '炎症性腸疾患・肝胆膵疾患：脂質制限（目標脂質比 15〜20%）を適用し、低脂質・MCT配合・消化態製剤を優先しています。'
+              );
+            }
+            if (inp.conditions.dyslipidemia) {
+              limits.alerts.push(isEn()
+                ? 'Dyslipidemia: applying fat restriction (target ≤20–22% energy) and favoring formulas with dietary fiber and n-3 fatty acids (EPA/DHA).'
+                : '脂質異常症：脂質制限（目標脂質比 20%前後・上限目安22%）を適用し、低脂質および食物繊維・n-3系脂肪酸（EPA/DHA）配合製剤を優先しています。'
+              );
+            }
+          }
+        }
 
         if (inp.freq === 'continuous') {
           limits.alerts.push(isEn()
@@ -2877,10 +2983,13 @@
           kcal: 0, protein: 0, fat: 0, carb: 0, fiber: 0,
           water: 0, na: 0, k: 0, p: 0, vitK: 0,
           totalUnits: 0, totalVol: 0, hasSemiSolid: false, hasLiquid: false,
-          hasSelenium: false, hasCommercial: false
+          hasSelenium: false, hasCommercial: false,
+          peptideKcal: 0, mctKcal: 0, highOsmKcal: 0
         };
         for (const { product: pr, qty } of items) {
-          t.kcal += pr.kcal * qty;
+          const traits = getProductTraits(pr);
+          const itemKcal = pr.kcal * qty;
+          t.kcal += itemKcal;
           t.protein += pr.protein * qty;
           t.fat += pr.fat * qty;
           t.carb += pr.carb * qty;
@@ -2896,6 +3005,9 @@
           else t.hasLiquid = true;
           if (pr.selenium) t.hasSelenium = true;
           if (pr.category === 'commercial') t.hasCommercial = true;
+          if (traits.isPeptide) t.peptideKcal += itemKcal;
+          if (traits.isMct) t.mctKcal += itemKcal;
+          if (traits.isHighOsm) t.highOsmKcal += itemKcal;
         }
         const macroKcal = t.protein * 4 + t.fat * 9 + t.carb * 4 || 1;
         t.pPct = (t.protein * 4 / macroKcal) * 100;
@@ -2903,6 +3015,9 @@
         t.cPct = (t.carb * 4 / macroKcal) * 100;
         t.estRQ = (t.cPct * 1.0 + t.fPct * 0.7 + t.pPct * 0.8) / 100;
         t.saltG = (t.na * 2.54) / 1000;
+        t.peptideShare = t.kcal > 0 ? t.peptideKcal / t.kcal : 0;
+        t.mctShare = t.kcal > 0 ? t.mctKcal / t.kcal : 0;
+        t.highOsmShare = t.kcal > 0 ? t.highOsmKcal / t.kcal : 0;
         return t;
       }
 
@@ -2951,6 +3066,39 @@
           const vitKPer100 = (t.vitK / Math.max(t.kcal, 1)) * 100;
           loss += vitKPer100 * 2.2;
           if (t.vitK > 100) loss += ((t.vitK - 100) / 100) * 20;
+        }
+
+        // Post-gastrectomy: reduce single-dose volume & avoid dumping (high osmolarity)
+        if (inp.conditions.gastrectomy) {
+          if (inp.freq !== 'continuous') {
+            const perDoseVol = t.totalVol / parseInt(inp.freq, 10);
+            if (perDoseVol > 250) loss += ((perDoseVol - 250) / 250) * 24;
+          }
+          loss += t.highOsmShare * 14;
+          if (t.hasSemiSolid) loss -= 4.5;
+          if (t.fiber > 0) loss -= Math.min(4, t.fiber * 0.35);
+        }
+
+        // Short Bowel Syndrome: strongly favor peptide (digestive) & MCT, avoid high osmolarity
+        if (inp.conditions.sbs) {
+          loss -= t.peptideShare * 22;
+          loss -= t.mctShare * 10;
+          loss += t.highOsmShare * 20;
+        }
+
+        // IBD / Hepatobiliary-Pancreatic: fat restriction + favor MCT & peptide
+        if (inp.conditions.ibd_hbp) {
+          const fatCap = limits.maxFatPct || 22;
+          if (t.fPct > fatCap) loss += (t.fPct - fatCap) * 2.4;
+          loss -= t.mctShare * 8;
+          loss -= t.peptideShare * 10;
+        }
+
+        // Dyslipidemia: fat restriction + favor dietary fiber
+        if (inp.conditions.dyslipidemia) {
+          const fatCap = limits.maxFatPct || 22;
+          if (t.fPct > fatCap) loss += (t.fPct - fatCap) * 2.2;
+          if (t.fiber > 0) loss -= Math.min(5, t.fiber * 0.4);
         }
 
         if (mode === 'p2') {
@@ -3127,6 +3275,18 @@
           if (inp.conditions.warfarin) {
             notes.push(`Warfarin: Total Vitamin K ${t.vitK.toFixed(1)} μg/day. Maintain consistent daily intake and monitor PT-INR upon regimen changes.`);
           }
+          if (inp.conditions.gastrectomy) {
+            const perDose = inp.freq === 'continuous'
+              ? `continuous (${(t.totalVol / 24).toFixed(0)} mL/hr)`
+              : `~${(t.totalVol / parseInt(inp.freq, 10)).toFixed(0)} mL/dose`;
+            notes.push(`Post-Gastrectomy: Estimated ${perDose}. Administer slowly in small divided doses (or semi-solid/thickened) to prevent early/late dumping syndrome.`);
+          }
+          if (inp.conditions.sbs) {
+            notes.push(`Short Bowel Syndrome: Peptide share ${(t.peptideShare * 100).toFixed(0)}%, MCT-containing share ${(t.mctShare * 100).toFixed(0)}%. Monitor stool output/diarrhea and titrate infusion rate slowly.`);
+          }
+          if (inp.conditions.ibd_hbp) {
+            notes.push(`IBD / Hepatobiliary-Pancreatic: Fat ${t.fat.toFixed(1)} g/day (${t.fPct.toFixed(1)}% energy, target ≤${limits.maxFatPct || 22}%), MCT share ${(t.mctShare * 100).toFixed(0)}%.`);
+          }
           if (t.hasSemiSolid) {
             notes.push(`Contains semi-solid formula: requires PEG bolus administration (6–12 min/bag) with ~30 mL water flush after each dose.`);
           }
@@ -3152,6 +3312,18 @@
           }
           if (inp.conditions.warfarin) {
             notes.push(`ワーファリン内服配慮：総ビタミンK ${t.vitK.toFixed(1)}μg/日。投与量を毎日一定に保ち、変更時はPT-INRをフォローしてください。`);
+          }
+          if (inp.conditions.gastrectomy) {
+            const perDose = inp.freq === 'continuous'
+              ? `持続投与（約${(t.totalVol / 24).toFixed(0)}mL/時）`
+              : `1回あたり約${(t.totalVol / parseInt(inp.freq, 10)).toFixed(0)}mL`;
+            notes.push(`胃切除後配慮：単回投与量目安は ${perDose}。ダンピング症候群予防のため少量分割・緩徐注入（または半固形/とろみ活用）を心がけてください。`);
+          }
+          if (inp.conditions.sbs) {
+            notes.push(`短腸症候群配慮：消化態(ペプチド)比率 ${(t.peptideShare * 100).toFixed(0)}%、MCT配合比率 ${(t.mctShare * 100).toFixed(0)}%。排便回数・下痢の有無を確認しながら緩徐に投与してください。`);
+          }
+          if (inp.conditions.ibd_hbp) {
+            notes.push(`炎症性腸疾患・肝胆膵疾患配慮：脂質 ${t.fat.toFixed(1)}g/日（熱量比 ${t.fPct.toFixed(1)}%、目安≤${limits.maxFatPct || 22}%）、MCT配合比率 ${(t.mctShare * 100).toFixed(0)}%。症状・脂肪便の有無に応じて調整してください。`);
           }
           if (t.hasSemiSolid) {
             notes.push(`半固形剤を含むため、胃瘻（PEG）からのボーラス注入（1袋6〜12分目安）を前提とし、注入後のフラッシュ水（30mL程度）を追加してください。`);
@@ -3298,6 +3470,9 @@
         if (inp.conditions.htn) tags.push(`<span class="c-badge warn">${isEn() ? 'Hypertension: Na <2,360mg (Salt <6.0g)' : '高血圧症：Na <2,360mg（食塩相当量 <6.0g）'}</span>`);
         if (inp.conditions.chf) tags.push(`<span class="c-badge warn">${isEn() ? 'CHF: Na <2,360mg + Fluid ≤1,200mL target' : '慢性心不全：Na <2,360mg ＋ 水分制限 ≤1,200mL目安'}</span>`);
         if (inp.conditions.warfarin) tags.push(`<span class="c-badge warn">${isEn() ? 'Warfarin: Low & consistent daily Vitamin K' : 'ワーファリン内服：低ビタミンK優先・日内一定量管理'}</span>`);
+        if (inp.conditions.gastrectomy) tags.push(`<span class="c-badge warn">${isEn() ? 'Post-Gastrectomy: Small single-dose vol & dumping prevention' : '胃切除後：単回投与量低減・ダンピング症候群予防'}</span>`);
+        if (inp.conditions.sbs) tags.push(`<span class="c-badge warn">${isEn() ? 'Short Bowel Syndrome: Peptide/MCT & low-osmolarity priority' : '短腸症候群：消化態(ペプチド)/MCT・低浸透圧優先'}</span>`);
+        if (inp.conditions.ibd_hbp) tags.push(`<span class="c-badge warn">${isEn() ? `IBD / Hepatobiliary-Pancreatic: Fat ≤${calc.limits.maxFatPct || 22}% & MCT/peptide` : `炎症性腸疾患・肝胆膵疾患：脂質制限(目安≤${calc.limits.maxFatPct || 22}%)・MCT/消化態`}</span>`);
 
         if (tags.length === 0) {
           tags.push(`<span class="c-badge">${isEn() ? 'No specific restrictions (Standard PFC balance & full-nutrient optimization)' : '特記事項なし（標準PFCバランス・全成分総合評価）'}</span>`);
@@ -3593,6 +3768,9 @@
         if (inp.conditions.htn) condNames.push(isEn() ? 'Hypertension' : '高血圧症');
         if (inp.conditions.chf) condNames.push(isEn() ? 'CHF' : '慢性心不全');
         if (inp.conditions.warfarin) condNames.push(isEn() ? 'Warfarin' : 'ワーファリン内服中');
+        if (inp.conditions.gastrectomy) condNames.push(isEn() ? 'Post-Gastrectomy' : '胃切除後');
+        if (inp.conditions.sbs) condNames.push(isEn() ? 'Short Bowel Syndrome' : '短腸症候群');
+        if (inp.conditions.ibd_hbp) condNames.push(isEn() ? 'IBD / Hepatobiliary-Pancreatic' : '炎症性腸疾患・肝胆膵疾患');
 
         const lines = isEn() ? [
           `[NST Enteral Nutrition Assessment & Proposals] Eval Date: ${inp.evalDate}`,
@@ -3747,6 +3925,7 @@
         const setCheck = (id, val) => { document.getElementById(id).checked = val; };
         setCheck('condDm', false); setCheck('condCopd', false); setCheck('condCkd', false);
         setCheck('condHtn', false); setCheck('condChf', false); setCheck('condWarfarin', false);
+        setCheck('condGastrectomy', false); setCheck('condSbs', false); setCheck('condIbdHbp', false);
 
         // Ensure a valid required formula scope is selected when loading a sample case
         if (!document.querySelector('input[name="formulaScope"]:checked')) {
